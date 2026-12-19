@@ -13,7 +13,8 @@
     "archived": "Архив",
     "trash": "Корзина",
     "backups": "Резервные копии",
-    "settings": "Настройки"
+    "settings": "Настройки",
+    "gallery": "Галерея"
   },
   "header": {
     "switchToLight": "Переключить на светлую тему",
@@ -158,5 +159,16 @@
     "batchActive": "Загрузка {{done}}/{{total}} ({{percent}}%)",
     "uploadsBatchHeader": "Загрузки ({{done}}/{{total}})",
     "moreItems": "Ещё +{{count}} в очереди"
+  },
+  "gallery": {
+    "filter": {
+      "all": "Все",
+      "photos": "Фото",
+      "videos": "Видео"
+    },
+    "empty": {
+      "title": "Пока нет фото и видео",
+      "description": "Загруженные или сохранённые в резервной копии фото и видео появятся здесь, упорядоченные по дате."
+    }
   }
 }

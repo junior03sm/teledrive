@@ -13,7 +13,8 @@
     "archived": "Archived",
     "trash": "Trash",
     "backups": "Backups",
-    "settings": "Settings"
+    "settings": "Settings",
+    "gallery": "Gallery"
   },
   "header": {
     "searchPlaceholder": "Search in Drive",
@@ -158,5 +159,16 @@
     "batchActive": "Uploading {{done}}/{{total}} ({{percent}}%)",
     "uploadsBatchHeader": "Uploads ({{done}}/{{total}})",
     "moreItems": "+{{count}} more items in queue"
+  },
+  "gallery": {
+    "filter": {
+      "all": "All",
+      "photos": "Photos",
+      "videos": "Videos"
+    },
+    "empty": {
+      "title": "No photos or videos yet",
+      "description": "Photos and videos you upload or back up will show up here, sorted by date."
+    }
   }
 }

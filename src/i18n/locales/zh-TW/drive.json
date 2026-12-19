@@ -13,7 +13,8 @@
     "archived": "已存檔",
     "trash": "垃圾桶",
     "backups": "備份",
-    "settings": "設定"
+    "settings": "設定",
+    "gallery": "相簿"
   },
   "header": {
     "switchToLight": "切換到淺色主題",
@@ -158,5 +159,16 @@
     "batchActive": "正在上傳 {{done}}/{{total}} ({{percent}}%)",
     "uploadsBatchHeader": "上傳清單 ({{done}}/{{total}})",
     "moreItems": "佇列中還有 +{{count}} 項"
+  },
+  "gallery": {
+    "filter": {
+      "all": "全部",
+      "photos": "照片",
+      "videos": "影片"
+    },
+    "empty": {
+      "title": "尚無照片或影片",
+      "description": "你上傳或備份的照片和影片會依日期顯示在這裡。"
+    }
   }
 }

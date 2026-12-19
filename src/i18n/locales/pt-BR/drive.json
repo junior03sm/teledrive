@@ -13,7 +13,8 @@
     "archived": "Arquivados",
     "trash": "Lixeira",
     "backups": "Backups",
-    "settings": "Configurações"
+    "settings": "Configurações",
+    "gallery": "Galeria"
   },
   "header": {
     "switchToLight": "Mudar para o tema claro",
@@ -165,5 +166,16 @@
     "batchActive": "Enviando {{done}}/{{total}} ({{percent}}%)",
     "uploadsBatchHeader": "Envios ({{done}}/{{total}})",
     "moreItems": "+{{count}} mais itens na fila"
+  },
+  "gallery": {
+    "filter": {
+      "all": "Tudo",
+      "photos": "Fotos",
+      "videos": "Vídeos"
+    },
+    "empty": {
+      "title": "Nenhuma foto ou vídeo ainda",
+      "description": "As fotos e vídeos que você enviar ou fizer backup aparecerão aqui, organizados por data."
+    }
   }
 }

@@ -13,7 +13,8 @@
     "archived": "已存档",
     "trash": "回收站",
     "backups": "备份",
-    "settings": "设置"
+    "settings": "设置",
+    "gallery": "图库"
   },
   "header": {
     "switchToLight": "切换到浅色主题",
@@ -158,5 +159,16 @@
     "batchActive": "正在上传 {{done}}/{{total}} ({{percent}}%)",
     "uploadsBatchHeader": "上传列表 ({{done}}/{{total}})",
     "moreItems": "队列中还有 +{{count}} 项"
+  },
+  "gallery": {
+    "filter": {
+      "all": "全部",
+      "photos": "照片",
+      "videos": "视频"
+    },
+    "empty": {
+      "title": "还没有照片或视频",
+      "description": "你上传或备份的照片和视频会按日期显示在这里。"
+    }
   }
 }

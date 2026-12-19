@@ -20,6 +20,7 @@ import {
   Moon,
   ChevronLeft,
   FolderUp,
+  Images,
 } from "lucide-react";
 import { DriveSidebar } from "./DriveSidebar";
 import { NewActionButton } from "./NewActionButton";
@@ -712,6 +713,7 @@ export default function DriveLayout() {
       dropTarget: string | null;
     }> = [
       { label: t("nav.myDrive"),  icon: HardDrive, path: "/drive/my-drive",  badge: totalCount, dropTarget: "nav:/drive/my-drive" },
+      { label: t("nav.gallery"),  icon: Images,     path: "/drive/gallery", dropTarget: null, badge: null },
       { label: t("nav.recent"),   icon: Clock,      path: "/drive/recent", dropTarget: null, badge: null },
       { label: t("nav.starred"),  icon: Star,       path: "/drive/starred",   badge: starredCount, dropTarget: "nav:/drive/starred" },
       { label: t("nav.archived"), icon: Archive,    path: "/drive/archived",  badge: archivedCount, dropTarget: "nav:/drive/archived" },
@@ -734,6 +736,7 @@ export default function DriveLayout() {
 
   const mobileNavTabs = useMemo(() => [
     { label: t("nav.myDrive"), icon: HardDrive, path: "/drive/my-drive" },
+    { label: t("nav.gallery"), icon: Images, path: "/drive/gallery" },
     { label: t("nav.starred"), icon: Star, path: "/drive/starred" },
     { label: t("nav.recent"), icon: Clock, path: "/drive/recent" },
     { label: t("nav.settings"), icon: Settings, path: "/settings" },
@@ -747,6 +750,7 @@ export default function DriveLayout() {
       return safeDecodeURIComponent(parts[parts.length - 1] || t("nav.myDrive"));
     }
     if (path === "/drive/my-drive") return t("nav.myDrive");
+    if (path === "/drive/gallery") return t("nav.gallery");
     if (path === "/drive/starred") return t("nav.starred");
     if (path === "/drive/recent") return t("nav.recent");
     if (path === "/drive/archived") return t("nav.archived");

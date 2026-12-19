@@ -13,7 +13,8 @@
     "archived": "アーカイブ済み",
     "trash": "ごみ",
     "backups": "バックアップ",
-    "settings": "設定"
+    "settings": "設定",
+    "gallery": "ギャラリー"
   },
   "header": {
     "switchToLight": "ライトテーマに切り替える",
@@ -158,5 +159,16 @@
     "batchActive": "アップロード中 {{done}}/{{total}} ({{percent}}%)",
     "uploadsBatchHeader": "アップロード ({{done}}/{{total}})",
     "moreItems": "他に +{{count}} 件が待機中"
+  },
+  "gallery": {
+    "filter": {
+      "all": "すべて",
+      "photos": "写真",
+      "videos": "動画"
+    },
+    "empty": {
+      "title": "写真や動画はまだありません",
+      "description": "アップロードまたはバックアップした写真と動画が、日付順にここに表示されます。"
+    }
   }
 }

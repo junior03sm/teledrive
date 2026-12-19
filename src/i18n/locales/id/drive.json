@@ -13,7 +13,8 @@
     "archived": "Diarsipkan",
     "trash": "Sampah",
     "backups": "Cadangan",
-    "settings": "Pengaturan"
+    "settings": "Pengaturan",
+    "gallery": "Galeri"
   },
   "header": {
     "switchToLight": "Beralih ke Tema Terang",
@@ -158,5 +159,16 @@
     "batchActive": "Mengunggah {{done}}/{{total}} ({{percent}}%)",
     "uploadsBatchHeader": "Unggahan ({{done}}/{{total}})",
     "moreItems": "+{{count}} item lagi dalam antrean"
+  },
+  "gallery": {
+    "filter": {
+      "all": "Semua",
+      "photos": "Foto",
+      "videos": "Video"
+    },
+    "empty": {
+      "title": "Belum ada foto atau video",
+      "description": "Foto dan video yang Anda unggah atau cadangkan akan muncul di sini, diurutkan menurut tanggal."
+    }
   }
 }

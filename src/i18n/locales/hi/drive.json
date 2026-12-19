@@ -13,7 +13,8 @@
     "archived": "संग्रहीत",
     "trash": "ट्रैश",
     "backups": "बैकअप",
-    "settings": "सेटिंग्स"
+    "settings": "सेटिंग्स",
+    "gallery": "गैलरी"
   },
   "header": {
     "switchToLight": "लाइट थीम पर स्विच करें",
@@ -158,5 +159,16 @@
     "batchActive": "अपलोड हो रहा है {{done}}/{{total}} ({{percent}}%)",
     "uploadsBatchHeader": "अपलोड ({{done}}/{{total}})",
     "moreItems": "कतार में +{{count}} और आइटम"
+  },
+  "gallery": {
+    "filter": {
+      "all": "सभी",
+      "photos": "फ़ोटो",
+      "videos": "वीडियो"
+    },
+    "empty": {
+      "title": "अभी तक कोई फ़ोटो या वीडियो नहीं",
+      "description": "आपके अपलोड या बैकअप किए गए फ़ोटो और वीडियो तारीख़ के अनुसार यहाँ दिखेंगे।"
+    }
   }
 }

@@ -13,7 +13,8 @@
     "archived": "Archivés",
     "trash": "Corbeille",
     "backups": "Sauvegardes",
-    "settings": "Paramètres"
+    "settings": "Paramètres",
+    "gallery": "Galerie"
   },
   "header": {
     "switchToLight": "Passer au thème clair",
@@ -158,5 +159,16 @@
     "batchActive": "Importation {{done}}/{{total}} ({{percent}}%)",
     "uploadsBatchHeader": "Importations ({{done}}/{{total}})",
     "moreItems": "+{{count}} autres éléments en file d’attente"
+  },
+  "gallery": {
+    "filter": {
+      "all": "Tout",
+      "photos": "Photos",
+      "videos": "Vidéos"
+    },
+    "empty": {
+      "title": "Aucune photo ni vidéo pour l'instant",
+      "description": "Les photos et vidéos que vous importez ou sauvegardez apparaîtront ici, triées par date."
+    }
   }
 }

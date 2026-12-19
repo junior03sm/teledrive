@@ -13,7 +13,8 @@
     "archived": "Archivados",
     "trash": "Papelera",
     "backups": "Copias de seguridad",
-    "settings": "Ajustes"
+    "settings": "Ajustes",
+    "gallery": "Galería"
   },
   "header": {
     "switchToLight": "Cambiar a tema claro",
@@ -158,5 +159,16 @@
     "batchActive": "Subiendo {{done}}/{{total}} ({{percent}}%)",
     "uploadsBatchHeader": "Subidas ({{done}}/{{total}})",
     "moreItems": "+{{count}} elementos más en cola"
+  },
+  "gallery": {
+    "filter": {
+      "all": "Todo",
+      "photos": "Fotos",
+      "videos": "Vídeos"
+    },
+    "empty": {
+      "title": "Aún no hay fotos ni vídeos",
+      "description": "Las fotos y vídeos que subas o respaldes aparecerán aquí, ordenados por fecha."
+    }
   }
 }

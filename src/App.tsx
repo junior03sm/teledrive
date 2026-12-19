@@ -12,6 +12,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { logVaultState } from "./lib/runtime/bridge";
 import DriveBrowserPage from "./pages/DriveBrowserPage";
 import RecentPage from "./pages/RecentPage";
+import GalleryPage from "./pages/GalleryPage";
 import StarredPage from "./pages/StarredPage";
 import TrashPage from "./pages/TrashPage";
 import ArchivedPage from "./pages/ArchivedPage";
@@ -266,6 +267,7 @@ function App() {
           >
             <Route index element={<Navigate to="my-drive" replace />} />
             <Route path="my-drive" element={<DriveBrowserPage root />} />
+            <Route path="gallery" element={<GalleryPage />} />
             <Route path="recent" element={<RecentPage />} />
             <Route path="starred" element={<StarredPage />} />
             <Route path="trash" element={<TrashPage />} />

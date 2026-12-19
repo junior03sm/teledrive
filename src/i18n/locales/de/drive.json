@@ -13,7 +13,8 @@
     "archived": "Archiviert",
     "trash": "Müll",
     "backups": "Backups",
-    "settings": "Einstellungen"
+    "settings": "Einstellungen",
+    "gallery": "Galerie"
   },
   "header": {
     "switchToLight": "Wechseln Sie zum Lichtthema",
@@ -158,5 +159,16 @@
     "batchActive": "Hochladen {{done}}/{{total}} ({{percent}}%)",
     "uploadsBatchHeader": "Uploads ({{done}}/{{total}})",
     "moreItems": "+{{count}} weitere Elemente in der Warteschlange"
+  },
+  "gallery": {
+    "filter": {
+      "all": "Alle",
+      "photos": "Fotos",
+      "videos": "Videos"
+    },
+    "empty": {
+      "title": "Noch keine Fotos oder Videos",
+      "description": "Fotos und Videos, die du hochlädst oder sicherst, erscheinen hier nach Datum sortiert."
+    }
   }
 }
