@@ -9,6 +9,7 @@ use tokio::sync::Mutex as AsyncMutex;
 pub mod biometrics;
 use biometrics::{authenticate_device_owner, check_biometrics_available};
 mod desktop_settings;
+mod media_stream;
 mod proxy;
 
 #[tauri::command]
@@ -2301,6 +2302,14 @@ pub fn run() {
 
     builder
         .manage(proxy::ProxySocketState::default())
+        // `tdstream://` serves a still-downloading preview-cache file with HTTP range support so
+        // videos can start playing before the whole file has been fetched (see media_stream.rs).
+        .register_asynchronous_uri_scheme_protocol("tdstream", |ctx, request, responder| {
+            let app = ctx.app_handle().clone();
+            tauri::async_runtime::spawn(async move {
+                responder.respond(media_stream::handle(app, request).await);
+            });
+        })
         .invoke_handler(tauri::generate_handler![
             log_vault_state,
             get_vault_state,

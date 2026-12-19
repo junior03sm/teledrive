@@ -115,6 +115,7 @@ import { PdfViewer } from "./PdfViewer";
 import { RichDocumentSheet } from "./RichDocumentSheet";
 import { ArchiveExplorer } from "./ArchiveExplorer";
 import { toast } from "sonner";
+import { loadVideoPosition, saveVideoPosition } from "@/lib/media/videoPosition";
 import { useTranslation } from "react-i18next";
 import i18n from "@/i18n";
 import { convertFileSrc, invoke } from "@tauri-apps/api/core";
@@ -269,6 +270,13 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
   const pdfBufferRef                            = useRef<Uint8Array | null>(null);
   const fileBufferRef                           = useRef<Uint8Array | null>(null);
   const cachedMediaPathRef                      = useRef<string | null>(null);
+  /**
+   * Set while a video plays through `tdstream://` before its download has finished. `done`
+   * settles with the finished cache path once the file is complete (and rejects on failure),
+   * which the media-error fallback uses to switch to the plain asset:// URL.
+   */
+  const progressiveStreamRef                    = useRef<{ done: Promise<string> } | null>(null);
+  const [isProgressiveDownload, setIsProgressiveDownload] = useState(false);
   const mediaBlobRetryRef                       = useRef(0);
   const imageBlobRetryRef                       = useRef(false);
   const [pdfData, setPdfData]                   = useState<Uint8Array | null>(null);
@@ -277,6 +285,20 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
   // ── Video preview states & refs ──────────────────────────────────────────
   const videoRef = useRef<HTMLVideoElement>(null);
   const videoContainerRef = useRef<HTMLDivElement>(null);
+  /** Playback position to restore once a swapped-in video source reports its metadata. */
+  const resumeVideoTimeRef = useRef<number | null>(null);
+  /** Id of the file whose video is on screen, for the resume-position bookkeeping below. */
+  const videoFileIdRef = useRef<string | null>(null);
+  /** Latest known position of the on-screen video (saved on pause, close and every few seconds). */
+  const videoPositionRef = useRef<{ id: string; time: number; duration: number } | null>(null);
+  const lastPositionSaveRef = useRef(0);
+  /** File id whose saved position has already been applied (so it is restored only once). */
+  const restoredPositionForRef = useRef<string | null>(null);
+  const lastTapRef = useRef<{ time: number; zone: "left" | "right" | "center" } | null>(null);
+  const tapTimerRef = useRef<number | null>(null);
+  const seekFlashTimerRef = useRef<number | null>(null);
+  const [seekFlash, setSeekFlash] = useState<{ side: "left" | "right"; seconds: number } | null>(null);
+  const [isVideoBuffering, setIsVideoBuffering] = useState(false);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const [videoCurrentTime, setVideoCurrentTime] = useState(0);
   const [videoDuration, setVideoDuration] = useState(0);
@@ -446,14 +468,62 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
     }
   }, [isVideoPlaying]);
 
-  const handleVideoTimeUpdate = useCallback(() => {
-    if (!videoRef.current) return;
-    setVideoCurrentTime(videoRef.current.currentTime);
+  /** Writes the latest known position of the on-screen video to storage. */
+  const persistVideoPosition = useCallback(() => {
+    const p = videoPositionRef.current;
+    if (p) saveVideoPosition(p.id, p.time, p.duration);
   }, []);
 
+  const handleVideoTimeUpdate = useCallback(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    setVideoCurrentTime(video.currentTime);
+
+    // Remember where the video is, but only after the previously saved position has been
+    // applied (otherwise the initial 0:00 would erase it) and no source swap is pending.
+    const id = videoFileIdRef.current;
+    if (
+      id &&
+      restoredPositionForRef.current === id &&
+      resumeVideoTimeRef.current == null &&
+      Number.isFinite(video.duration)
+    ) {
+      videoPositionRef.current = { id, time: video.currentTime, duration: video.duration };
+      const now = Date.now();
+      if (now - lastPositionSaveRef.current > 3000) {
+        lastPositionSaveRef.current = now;
+        persistVideoPosition();
+      }
+    }
+  }, [persistVideoPosition]);
+
   const handleVideoLoadedMetadata = useCallback(() => {
-    if (!videoRef.current) return;
-    setVideoDuration(videoRef.current.duration);
+    const video = videoRef.current;
+    if (!video) return;
+    setVideoDuration(video.duration);
+    const seekTo = (seconds: number) => {
+      try {
+        video.currentTime = Number.isFinite(video.duration) ? Math.min(seconds, video.duration) : seconds;
+      } catch {
+        /* seeking before the media is ready is best-effort */
+      }
+    };
+
+    // Continue where playback stopped after the source was swapped (e.g. tdstream:// → asset://).
+    const resumeAt = resumeVideoTimeRef.current;
+    if (resumeAt != null) {
+      resumeVideoTimeRef.current = null;
+      seekTo(resumeAt);
+      return;
+    }
+
+    // First load of this file: pick up where it was left the last time it was watched.
+    const id = videoFileIdRef.current;
+    if (id && restoredPositionForRef.current !== id) {
+      restoredPositionForRef.current = id;
+      const saved = loadVideoPosition(id);
+      if (saved != null) seekTo(saved);
+    }
   }, []);
 
   const handleVideoSeek = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
@@ -495,6 +565,81 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
       videoRef.current.duration || 0
     );
   }, []);
+
+  /** Briefly shows "+10 s" / "−10 s" on the side that was double-tapped (accumulates on repeats). */
+  const flashSeek = useCallback((side: "left" | "right", seconds: number) => {
+    setSeekFlash((prev) => ({
+      side,
+      seconds: prev && prev.side === side ? prev.seconds + seconds : seconds,
+    }));
+    if (seekFlashTimerRef.current !== null) window.clearTimeout(seekFlashTimerRef.current);
+    seekFlashTimerRef.current = window.setTimeout(() => {
+      seekFlashTimerRef.current = null;
+      setSeekFlash(null);
+    }, 700);
+  }, []);
+
+  /**
+   * Tap handling for the video surface: a double tap on the left / right third skips 10 s
+   * back / forward (and further taps in quick succession keep skipping); a tap in the middle
+   * toggles play/pause at once, and a lone tap on the sides does so after the double-tap window.
+   */
+  const handleVideoTap = useCallback(
+    (e: React.MouseEvent<HTMLVideoElement>) => {
+      const DOUBLE_TAP_WINDOW_MS = 300;
+      const SKIP_SECONDS = 10;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const ratio = rect.width > 0 ? (e.clientX - rect.left) / rect.width : 0.5;
+      const zone = ratio < 0.35 ? "left" : ratio > 0.65 ? "right" : "center";
+      const now = Date.now();
+
+      setShowVideoControls(true);
+      lastActiveRef.current = now;
+
+      if (tapTimerRef.current !== null) {
+        window.clearTimeout(tapTimerRef.current);
+        tapTimerRef.current = null;
+      }
+
+      const last = lastTapRef.current;
+      lastTapRef.current = { time: now, zone };
+
+      if (zone !== "center" && last && last.zone === zone && now - last.time < DOUBLE_TAP_WINDOW_MS) {
+        skipVideo(zone === "left" ? -SKIP_SECONDS : SKIP_SECONDS);
+        flashSeek(zone, SKIP_SECONDS);
+        return;
+      }
+      if (zone === "center") {
+        togglePlayVideo();
+        return;
+      }
+      tapTimerRef.current = window.setTimeout(() => {
+        tapTimerRef.current = null;
+        togglePlayVideo();
+      }, DOUBLE_TAP_WINDOW_MS);
+    },
+    [skipVideo, togglePlayVideo, flashSeek]
+  );
+
+  // Keep the resume-position bookkeeping in step with the file on screen, and save the final
+  // position when the file changes or the preview closes.
+  useEffect(() => {
+    videoFileIdRef.current = currentFile?.id ?? null;
+    return () => {
+      persistVideoPosition();
+      videoPositionRef.current = null;
+      restoredPositionForRef.current = null;
+      lastPositionSaveRef.current = 0;
+    };
+  }, [currentFile?.id, persistVideoPosition]);
+
+  useEffect(
+    () => () => {
+      if (tapTimerRef.current !== null) window.clearTimeout(tapTimerRef.current);
+      if (seekFlashTimerRef.current !== null) window.clearTimeout(seekFlashTimerRef.current);
+    },
+    []
+  );
 
   // Audio control handlers
   const togglePlayAudio = useCallback(() => {
@@ -753,6 +898,8 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
       setImageError(false);
       setMediaError(false);
       setIsConvertingHeic(false);
+      progressiveStreamRef.current = null;
+      setIsProgressiveDownload(false);
       return;
     }
 
@@ -765,22 +912,31 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
       plainSize: targetFile.enc?.plainSize ?? targetFile.size,
     });
 
-    const streamToPreviewCache = async (targetFile: TeleFile): Promise<string> => {
+    /** Name of the file inside the preview cache (shared by asset:// and tdstream:// URLs). */
+    const previewCacheKeyFor = (targetFile: TeleFile): string => {
+      const safeName = targetFile.name.replace(/[/\\?%*:|"<>]/g, "_").trim() || "preview.bin";
+      return `${targetFile.id}_${safeName}`;
+    };
+
+    /** Path of an already complete local copy (offline copy or earlier preview), if any. */
+    const findCompletePreviewPath = async (targetFile: TeleFile): Promise<string | null> => {
       if (targetFile.offline && (await isCachedOffline(targetFile.id))) {
-        if (current) setProgress(100);
         return await getOfflineFilePath(targetFile.id);
       }
-      const safeName = targetFile.name.replace(/[/\\?%*:|"<>]/g, "_").trim() || "preview.bin";
-      const cacheKey = `${targetFile.id}_${safeName}`;
       const expectedPlainSize = targetFile.enc?.plainSize ?? targetFile.size;
-      const existing = await invoke<string | null>("check_preview_cache", {
-        fileName: cacheKey,
+      return await invoke<string | null>("check_preview_cache", {
+        fileName: previewCacheKeyFor(targetFile),
         expectedSize: expectedPlainSize > 0 ? expectedPlainSize : null,
       }).catch(() => null);
-      if (existing) {
+    };
+
+    const streamToPreviewCache = async (targetFile: TeleFile): Promise<string> => {
+      const complete = await findCompletePreviewPath(targetFile);
+      if (complete) {
         if (current) setProgress(100);
-        return existing;
+        return complete;
       }
+      const cacheKey = previewCacheKeyFor(targetFile);
       const targetPath = await invoke<string>("get_preview_cache_path", {
         fileName: cacheKey,
       });
@@ -795,6 +951,43 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
       );
       void invoke("cleanup_preview_cache", {}).catch(() => {});
       return targetPath;
+    };
+
+    /**
+     * Starts downloading a video into the preview cache in the background and returns a
+     * `tdstream://` URL that plays it while the download is still running. `done` settles with
+     * the finished cache path. Returns null when the size is unknown (progressive playback needs
+     * it for Content-Range), in which case callers use the regular full download.
+     */
+    const startProgressiveVideoStream = async (
+      targetFile: TeleFile
+    ): Promise<{ url: string; done: Promise<string> } | null> => {
+      const plainSize = targetFile.enc?.plainSize ?? targetFile.size;
+      if (!(plainSize > 0)) return null;
+      const cacheKey = previewCacheKeyFor(targetFile);
+      const targetPath = await invoke<string>("get_preview_cache_path", { fileName: cacheKey });
+
+      const done = streamFileToLocalPath(
+        targetFile.channelId,
+        targetFile.messageId,
+        targetPath,
+        (pct) => { if (current) setProgress(pct); },
+        abortController.signal,
+        targetFile.size,
+        buildDownloadOpts(targetFile)
+      ).then(() => {
+        void invoke("cleanup_preview_cache", {}).catch(() => {});
+        return targetPath;
+      });
+      // The caller attaches its own handlers; this keeps an aborted download (modal closed)
+      // from surfacing as an unhandled rejection.
+      done.catch(() => undefined);
+
+      const mime = getMediaMimeType(targetFile.name, targetFile.mime, "video");
+      const url =
+        `${convertFileSrc(cacheKey, "tdstream")}` +
+        `?size=${plainSize}&mime=${encodeURIComponent(mime)}`;
+      return { url, done };
     };
 
     (async () => {
@@ -823,6 +1016,10 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
       setIsTruncatedPreview(false);
       setImageError(false);
       setMediaError(false);
+      progressiveStreamRef.current = null;
+      setIsProgressiveDownload(false);
+      setIsVideoBuffering(false);
+      setSeekFlash(null);
       setIsVideoPlaying(false);
       setVideoCurrentTime(0);
       setVideoDuration(0);
@@ -890,6 +1087,58 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
         //    asset:// HTTP 206 byte-range requests instead of buffering giant media
         //    files into JS/Blob RAM.
         if (isVideoFile || isAudioFile) {
+          // 2a. Videos start playing while they download: the file is fetched in the background
+          //     and played through the tdstream:// range server (src-tauri/src/media_stream.rs).
+          //     A complete local copy (offline file / earlier preview) skips this and uses asset://.
+          if (isTauri && isVideoFile) {
+            const completePath = await findCompletePreviewPath(file);
+            if (!current || abortController.signal.aborted) return;
+            if (completePath) {
+              setProgress(100);
+              cachedMediaPathRef.current = completePath;
+              const assetUrl = convertFileSrc(completePath);
+              setContentUrl((prev) => {
+                revokeIfBlob(prev);
+                return assetUrl;
+              });
+              return;
+            }
+            const stream = await startProgressiveVideoStream(file);
+            if (stream) {
+              if (!current || abortController.signal.aborted) return;
+              progressiveStreamRef.current = { done: stream.done };
+              setIsProgressiveDownload(true);
+              stream.done
+                .then((finishedPath) => {
+                  if (!current) return;
+                  cachedMediaPathRef.current = finishedPath;
+                  progressiveStreamRef.current = null;
+                  setIsProgressiveDownload(false);
+                  setProgress(100);
+                })
+                .catch((err: any) => {
+                  if (!current || abortController.signal.aborted || err?.name === "AbortError") return;
+                  if (err instanceof EncryptionError && err.code === "locked") {
+                    onClose();
+                    return;
+                  }
+                  logger.warn("[FilePreviewModal] Progressive video download failed:", err);
+                  progressiveStreamRef.current = null;
+                  setIsProgressiveDownload(false);
+                  if (!navigator.onLine && !file.offline) {
+                    setError(t("errors.offlineUnavailable"));
+                  } else {
+                    setError(err?.message || t("errors.downloadFailed"));
+                  }
+                });
+              setContentUrl((prev) => {
+                revokeIfBlob(prev);
+                return stream.url;
+              });
+              return;
+            }
+          }
+
           if (isTauri) {
             const localPath = await streamToPreviewCache(file);
             if (!current || abortController.signal.aborted) return;
@@ -1327,6 +1576,23 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
       setMediaError(true);
       return;
     }
+    const progressive = progressiveStreamRef.current;
+    if (progressive) {
+      // Playing through tdstream:// failed (unsupported container, stalled download, …).
+      // Wait for the download to finish and play the finished file through asset:// instead.
+      progressiveStreamRef.current = null;
+      const resumeAt = videoRef.current?.currentTime ?? 0;
+      try {
+        const finishedPath = await progressive.done;
+        cachedMediaPathRef.current = finishedPath;
+        resumeVideoTimeRef.current = resumeAt > 0 ? resumeAt : null;
+        setIsProgressiveDownload(false);
+        setContentUrl(convertFileSrc(finishedPath));
+      } catch {
+        setMediaError(true);
+      }
+      return;
+    }
     const localPath = cachedMediaPathRef.current;
     const MAX_BLOB_FALLBACK_BYTES = 150 * 1024 * 1024;
     if (
@@ -1579,6 +1845,11 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
   const isSvg           = ext === "svg" || (mimeLower === "image/svg+xml");
   const isImage         = (mimeLower.startsWith("image/") || IMAGE_EXTS.has(ext)) && !isSvg;
   const isVideo         = mimeLower.startsWith("video/") || VIDEO_EXTS.has(ext);
+  // Share of the file already on disk while a video plays during its download. The streaming
+  // downloader reports 15–99 for the transfer itself, so map that back onto 0–100.
+  const downloadedPct   = !isProgressiveDownload
+    ? 100
+    : Math.max(0, Math.min(100, Math.round(((progress - 15) / 84) * 100)));
   const isAudio         = mimeLower.startsWith("audio/") || AUDIO_EXTS.has(ext);
   const isPdf           = ext === "pdf" || mimeLower === "application/pdf" || mimeLower.includes("pdf");
   const isMarkdownFile  = ext === "md" || ext === "markdown" || (mimeLower === "text/markdown");
@@ -2572,15 +2843,52 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                   preload="metadata"
                   playsInline
                   autoPlay
-                  onClick={togglePlayVideo}
+                  onClick={handleVideoTap}
                   onPlay={() => setIsVideoPlaying(true)}
-                  onPause={() => setIsVideoPlaying(false)}
+                  onPause={() => {
+                    setIsVideoPlaying(false);
+                    persistVideoPosition();
+                  }}
+                  onWaiting={() => setIsVideoBuffering(true)}
+                  onPlaying={() => setIsVideoBuffering(false)}
+                  onCanPlay={() => setIsVideoBuffering(false)}
                   onTimeUpdate={handleVideoTimeUpdate}
                   onLoadedMetadata={handleVideoLoadedMetadata}
-                  onError={handleMediaError}
+                  onError={() => {
+                    setIsVideoBuffering(false);
+                    void handleMediaError();
+                  }}
                   className="max-w-full max-h-full cursor-pointer shadow-2xl rounded-lg"
                   style={{ maxHeight: "calc(100vh - 120px)" }}
                 />
+
+                {/* Download progress while the video plays before it is fully downloaded */}
+                {isProgressiveDownload && (
+                  <div className="absolute top-[calc(0.75rem+env(safe-area-inset-top,0px))] right-3 z-20 flex items-center gap-1.5 rounded-full border border-white/10 bg-black/60 px-2.5 py-1 text-[11px] font-mono text-white/90 backdrop-blur-md pointer-events-none">
+                    <Download className="h-3 w-3" />
+                    {downloadedPct}%
+                  </div>
+                )}
+
+                {/* Spinner while the player waits for data (slow network, or a seek past what is downloaded) */}
+                {isVideoBuffering && (
+                  <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
+                    <Loader2 className="h-20 w-20 animate-spin text-white/70" strokeWidth={1.25} />
+                  </div>
+                )}
+
+                {/* Double-tap skip feedback */}
+                {seekFlash && (
+                  <div
+                    className={`absolute top-1/2 -translate-y-1/2 z-20 flex items-center gap-1.5 rounded-full border border-white/10 bg-black/55 px-4 py-2 text-sm font-semibold text-white backdrop-blur-md pointer-events-none animate-in fade-in zoom-in-95 duration-150 ${
+                      seekFlash.side === "left" ? "left-[10%]" : "right-[10%]"
+                    }`}
+                  >
+                    {seekFlash.side === "left" ? <SkipBack className="h-4 w-4" /> : <SkipForward className="h-4 w-4" />}
+                    {seekFlash.side === "left" ? "−" : "+"}
+                    {seekFlash.seconds} s
+                  </div>
+                )}
 
                 {/* Big Centered Play/Pause Overlay Button */}
                 <div
@@ -2616,6 +2924,14 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                       step={0.1}
                       value={videoCurrentTime}
                       onChange={handleVideoSeek}
+                      style={
+                        isProgressiveDownload
+                          ? {
+                              // Lighter track = the part of the video that is already downloaded.
+                              background: `linear-gradient(to right, rgba(255,255,255,0.5) ${downloadedPct}%, rgba(255,255,255,0.2) ${downloadedPct}%)`,
+                            }
+                          : undefined
+                      }
                       className="flex-1 h-1 bg-white/20 rounded-lg appearance-none cursor-pointer accent-blue-500 focus:outline-none"
                     />
                     <span className="text-[10px] font-mono text-white/70 min-w-[35px]">
