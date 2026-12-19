@@ -88,7 +88,7 @@ export default function SecuritySection() {
           <span>{t("security.title", "Security & App Lock")}</span>
         </h2>
         <p className="text-sm text-[#444746] dark:text-[#C4C7C5]">
-          {t("security.description", "Protect TeleDrive on this device when you step away.")}
+          {t("security.description", "Protect MerlinTech on this device when you step away.")}
         </p>
       </div>
 
@@ -101,7 +101,7 @@ export default function SecuritySection() {
           <div className="text-xs text-slate-500 dark:text-slate-400">
             {t(
               "security.enableLockDesc",
-              "Require authentication whenever TeleDrive is launched or idle."
+              "Require authentication whenever MerlinTech is launched or idle."
             )}
           </div>
         </div>
@@ -211,12 +211,12 @@ export default function SecuritySection() {
                   )}
                 </div>
                 <div className="text-xs font-bold text-slate-900 dark:text-white">
-                  {t("security.methods.customTitle", "Custom TeleDrive Passcode")}
+                  {t("security.methods.customTitle", "Custom MerlinTech Passcode")}
                 </div>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
                   {t(
                     "security.methods.customDesc",
-                    "Set a dedicated 4–6 digit numeric PIN or alphanumeric password specifically for TeleDrive."
+                    "Set a dedicated 4–6 digit numeric PIN or alphanumeric password specifically for MerlinTech."
                   )}
                 </p>
               </div>
@@ -358,7 +358,7 @@ export default function SecuritySection() {
             <span>
               {t(
                 "security.shortcutHint",
-                "Tip: You can quickly lock TeleDrive at any time by pressing Cmd+L (macOS) or Ctrl+L (Windows/Linux)."
+                "Tip: You can quickly lock MerlinTech at any time by pressing Cmd+L (macOS) or Ctrl+L (Windows/Linux)."
               )}
             </span>
           </div>

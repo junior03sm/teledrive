@@ -17,10 +17,10 @@
   },
   "language": {
     "title": "言語",
-    "description": "TeleDrive インターフェース全体で使用する言語を選択します。",
+    "description": "MerlinTech インターフェース全体で使用する言語を選択します。",
     "activeLanguage": "現在の言語",
     "cardDescription": "好みの言語を選択してください。変更はすぐに適用されます。",
-    "callout": "<strong>即時同期:</strong> TeleDrive は言語設定をローカルに保存し、すべてのウィンドウに自動的に適用します。"
+    "callout": "<strong>即時同期:</strong> MerlinTech は言語設定をローカルに保存し、すべてのウィンドウに自動的に適用します。"
   },
   "logout": {
     "button": "ログアウト",
@@ -52,11 +52,11 @@
     "syncing": "同期中...",
     "syncNow": "今すぐ同期",
     "switchChannel": "チャンネルを切り替える",
-    "architecture": "<strong>分散型クラウド ストレージ:</strong> ファイルはメッセージ ドキュメントとしてプライベート Telegram チャネルに直接アップロードされます。 TeleDrive は、このチャネルに固定されたインデックス付きマニフェストを維持するため、フォルダーとファイルは自動的に同期されます。",
+    "architecture": "<strong>分散型クラウド ストレージ:</strong> ファイルはメッセージ ドキュメントとしてプライベート Telegram チャネルに直接アップロードされます。 MerlinTech は、このチャネルに固定されたインデックス付きマニフェストを維持するため、フォルダーとファイルは自動的に同期されます。",
     "switchDialog": {
       "title": "スイッチストレージチャネル",
-      "description": "TeleDrive ファイルに使用する別のプライベート Telegram チャネルを選択します。",
-      "warning": "<strong>警告:</strong> ストレージ チャネルを切り替えると、ローカル キャッシュがリセットされます。 TeleDrive は、選択したチャネルで既存のマニフェストを検索するか、新しいマニフェストを作成します。",
+      "description": "MerlinTech ファイルに使用する別のプライベート Telegram チャネルを選択します。",
+      "warning": "<strong>警告:</strong> ストレージ チャネルを切り替えると、ローカル キャッシュがリセットされます。 MerlinTech は、選択したチャネルで既存のマニフェストを検索するか、新しいマニフェストを作成します。",
       "cancel": "キャンセル",
       "confirm": "確認する",
       "selectDescription": "管理者権限のあるTelegramチャンネルを選ぶか、共有用のチャンネルIDを入力してください。"
@@ -109,7 +109,7 @@
     "cadence": {
       "title": "バックアップの頻度",
       "active": "アクティブ",
-      "description": "TeleDrive がソース フォルダーを再スキャンする頻度。変更されたファイルのみが再アップロードされます。",
+      "description": "MerlinTech がソース フォルダーを再スキャンする頻度。変更されたファイルのみが再アップロードされます。",
       "off": "オフ",
       "every6h": "6時間ごと",
       "every12h": "12時間ごと",
@@ -133,7 +133,7 @@
     "cancel": "キャンセル",
     "running": "バックアップ中…",
     "runNow": "今すぐバックアップを実行",
-    "howItWorks": "<strong>バックアップの仕組み:</strong> TeleDrive は選択したフォルダーを調べ、ローカル マニフェストと比較して、新しいファイルまたは変更されたファイルのみをアップロードします。",
+    "howItWorks": "<strong>バックアップの仕組み:</strong> MerlinTech は選択したフォルダーを調べ、ローカル マニフェストと比較して、新しいファイルまたは変更されたファイルのみをアップロードします。",
     "viewBackups": "バックアップの表示",
     "toasts": {
       "maxFolders_one": "最大で {{count}} 個のソース フォルダー。",
@@ -157,9 +157,9 @@
     "autoDelete": {
       "title": "バックアップ後にディスクから削除",
       "description": "バックアップのたびに、Telegram に安全に保存されたバックアップフォルダー内のファイルをこのコンピューターから削除します。対象は上に表示されたフォルダー内のファイルのみで、アップロード後に編集されたファイルは再びバックアップされるまで残ります。",
-      "activeWarning": "オン: バックアップ済みのファイルをこのコンピューターから削除しています。必要なときは TeleDrive から復元してください。",
+      "activeWarning": "オン: バックアップ済みのファイルをこのコンピューターから削除しています。必要なときは MerlinTech から復元してください。",
       "confirmTitle": "バックアップ済みのファイルをこのコンピューターから削除しますか？",
-      "confirmBody": "次回のバックアップから、これらのフォルダー内で Telegram に保存済みのファイルはすべてディスクから削除されます。TeleDrive では元に戻せません。残るコピーは Telegram 上のものだけになります。",
+      "confirmBody": "次回のバックアップから、これらのフォルダー内で Telegram に保存済みのファイルはすべてディスクから削除されます。MerlinTech では元に戻せません。残るコピーは Telegram 上のものだけになります。",
       "confirm": "オンにして削除",
       "cancel": "キャンセル"
     },
@@ -177,10 +177,10 @@
   },
   "appearance": {
     "title": "外観",
-    "description": "TeleDrive のレイアウトの外観とカラーテーマをカスタマイズします。",
+    "description": "MerlinTech のレイアウトの外観とカラーテーマをカスタマイズします。",
     "themeMode": {
       "title": "テーマモード",
-      "description": "TeleDrive が明るい外観、暗い外観、またはシステムに適応した外観を使用するかどうかを選択します。"
+      "description": "MerlinTech が明るい外観、暗い外観、またはシステムに適応した外観を使用するかどうかを選択します。"
     },
     "themes": {
       "light": {
@@ -196,7 +196,7 @@
         "description": "オペレーティング システムの外観と自動的に同期します"
       }
     },
-    "callout": "<strong>テーマの同期:</strong> TeleDrive は、明るい表面 (`#F8FAFD`) と暗い表面 (`#131314`) の両方で Google ドライブの厳選された HSL カラー トークンを使用し、高いコントラストを確保し、目の疲れを軽減します。"
+    "callout": "<strong>テーマの同期:</strong> MerlinTech は、明るい表面 (`#F8FAFD`) と暗い表面 (`#131314`) の両方で Google ドライブの厳選された HSL カラー トークンを使用し、高いコントラストを確保し、目の疲れを軽減します。"
   },
   "storage": {
     "title": "ストレージ",
@@ -257,7 +257,7 @@
       "title": "Telegram ストレージチャンネル",
       "connectedId": "接続中のチャンネル ID: {{id}}",
       "switchButton": "チャンネルを切り替え",
-      "switchHint": "別の TeleDrive チャンネルやカスタムチャンネルにファイルがある場合は、下から選択するかリンク、@username、または -100 ID を貼り付けてください。",
+      "switchHint": "別の MerlinTech チャンネルやカスタムチャンネルにファイルがある場合は、下から選択するかリンク、@username、または -100 ID を貼り付けてください。",
       "inputPlaceholder": "リンク、@username、または -100 ID を貼り付け",
       "connectButton": "接続",
       "loadingList": "Telegram チャンネルを読み込み中…",
@@ -273,7 +273,7 @@
     "description": "アプリケーション、アップデート、オープンソース プロジェクトの詳細をご覧ください。",
     "logoAlt": "テレドライブのロゴ",
     "tagline": "Telegram が支援する仮想クラウド ストレージ クライアント",
-    "summary": "TeleDrive は、Telegram を利用したオープンソースのクロスプラットフォームのクラウド ドライブ クライアントです。ファイル ストレージをプライベート Telegram チャネルにマッピングし、高速な検索、プレビュー、リアルタイム同期を備えた仮想階層ドライブにファイルを整理します。",
+    "summary": "MerlinTech は、Telegram を利用したオープンソースのクロスプラットフォームのクラウド ドライブ クライアントです。ファイル ストレージをプライベート Telegram チャネルにマッピングし、高速な検索、プレビュー、リアルタイム同期を備えた仮想階層ドライブにファイルを整理します。",
     "starOnGithub": "GitHubでスターを付ける",
     "githubRepository": "GitHub リポジトリ",
     "reportIssue": "問題を報告する",
@@ -285,19 +285,19 @@
     "checkUpdates": "アップデートをチェックする",
     "disclaimer": {
       "title": "免責事項",
-      "body": "TeleDrive は独立したオープンソース クライアント アプリケーションであり、Telegram FZ-LLC またはその関連会社と提携、認可、維持、スポンサー、または承認されていません。"
+      "body": "MerlinTech は独立したオープンソース クライアント アプリケーションであり、Telegram FZ-LLC またはその関連会社と提携、認可、維持、スポンサー、または承認されていません。"
     },
     "toasts": {
       "openLinkFailed": "リンクを開けませんでした。",
       "upToDate": "最新情報を入手しました!",
-      "latestVersion": "TeleDrive v{{version}} が最新バージョンです。"
+      "latestVersion": "MerlinTech v{{version}} が最新バージョンです。"
     }
   },
   "encryption": {
     "title": "ゼロ知識暗号化 (E2EE)",
     "description": "デバイスから送信する前に AES-256-GCM でローカル暗号化します。",
     "setupTitle": "暗号化パスフレーズを設定",
-    "setupHint": "TeleDrive がパスフレーズを外部に送信・保存することはありません。忘れないよう保管してください。",
+    "setupHint": "MerlinTech がパスフレーズを外部に送信・保存することはありません。忘れないよう保管してください。",
     "newPassphrasePlaceholder": "パスフレーズを作成（6文字以上）",
     "confirmPassphrasePlaceholder": "パスフレーズを確認",
     "passphrasePlaceholder": "暗号化パスフレーズを入力",
@@ -342,16 +342,16 @@
   },
   "security": {
     "title": "Security & App Lock",
-    "description": "Protect TeleDrive on this device when you step away.",
+    "description": "Protect MerlinTech on this device when you step away.",
     "enableLock": "Enable App Lock",
-    "enableLockDesc": "Require authentication whenever TeleDrive is opened or idle.",
+    "enableLockDesc": "Require authentication whenever MerlinTech is opened or idle.",
     "methodHeader": "Unlock Method",
     "methods": {
       "biometricTitle": "Device Password & Biometrics",
       "biometricDesc": "Unlock using Touch ID, Face ID, Windows Hello, or your computer login password. No new password to memorize.",
       "biometricRecommended": "Recommended",
-      "customTitle": "Custom TeleDrive Passcode",
-      "customDesc": "Set a dedicated 4–6 digit numeric PIN or alphanumeric password specifically for TeleDrive.",
+      "customTitle": "Custom MerlinTech Passcode",
+      "customDesc": "Set a dedicated 4–6 digit numeric PIN or alphanumeric password specifically for MerlinTech.",
       "changePasscode": "Change Passcode"
     },
     "cadenceHeader": "Locking Cadence",
@@ -371,7 +371,7 @@
       "privacyShield": "Window Privacy Shield",
       "privacyShieldDesc": "Obfuscate content preview in Mission Control, Alt-Tab, and mobile recents."
     },
-    "shortcutHint": "Tip: You can quickly lock TeleDrive at any time by pressing Cmd+L (macOS) or Ctrl+L (Windows/Linux).",
+    "shortcutHint": "Tip: You can quickly lock MerlinTech at any time by pressing Cmd+L (macOS) or Ctrl+L (Windows/Linux).",
     "toasts": {
       "enabled": "App lock enabled!",
       "disabled": "App lock disabled.",
@@ -397,7 +397,7 @@
       "saveFailed": "Failed to save new passcode."
     },
     "lockScreen": {
-      "title": "TeleDrive is Locked",
+      "title": "MerlinTech is Locked",
       "lockedBadge": "Locked",
       "touchId": "Unlock with Touch ID",
       "faceId": "Unlock with Face ID",
@@ -411,7 +411,7 @@
       "cooldown": "Too many failed attempts. Try again in {{seconds}}s.",
       "forgot": "Forgot passcode?",
       "forgotTitle": "Forgot Your Passcode?",
-      "forgotDescription": "To protect your privacy, TeleDrive cannot recover a forgotten passcode. Resetting it will sign you out of this device and remove the lock. All your files and backups remain completely safe and untouched in your Telegram cloud.",
+      "forgotDescription": "To protect your privacy, MerlinTech cannot recover a forgotten passcode. Resetting it will sign you out of this device and remove the lock. All your files and backups remain completely safe and untouched in your Telegram cloud.",
       "cancel": "Cancel",
       "resetAndLogout": "Sign Out & Reset Lock"
     }
@@ -424,17 +424,17 @@
       "description": "ログイン時の自動起動とトレイ最小化起動を個別に設定できます。",
       "launchAtLogin": {
         "title": "ログイン時に起動",
-        "description": "サインイン時に TeleDrive を自動で起動し、スケジュール済みバックアップとフォルダー同期を維持します。"
+        "description": "サインイン時に MerlinTech を自動で起動し、スケジュール済みバックアップとフォルダー同期を維持します。"
       },
       "startMinimized": {
         "title": "トレイに最小化して起動",
         "description": "起動時にメインウィンドウを開かず、システムトレイに格納した状態でバックグラウンド起動します。"
       }
     },
-    "callout": "<strong>バックグラウンドトレイ動作：</strong> サイレント起動時はメインウィンドウを表示せず、バックアップと同期を実行したままシステムトレイに常駐します。ウィンドウを開くにはトレイアイコンをクリックするか TeleDrive を再度起動してください。",
+    "callout": "<strong>バックグラウンドトレイ動作：</strong> サイレント起動時はメインウィンドウを表示せず、バックアップと同期を実行したままシステムトレイに常駐します。ウィンドウを開くにはトレイアイコンをクリックするか MerlinTech を再度起動してください。",
     "toasts": {
-      "launchAtLoginEnabled": "ログイン時に TeleDrive が自動起動するよう設定しました。",
-      "launchAtLoginDisabled": "ログイン時の自動起動から TeleDrive を解除しました。",
+      "launchAtLoginEnabled": "ログイン時に MerlinTech が自動起動するよう設定しました。",
+      "launchAtLoginDisabled": "ログイン時の自動起動から MerlinTech を解除しました。",
       "launchAtLoginFailed": "ログイン時起動の設定を更新できませんでした。",
       "startMinimizedEnabled": "次回からシステムトレイに最小化して起動します。",
       "startMinimizedDisabled": "次回から起動時にメインウィンドウを表示します。",
@@ -453,7 +453,7 @@
       "notificationsDescription": "Android通知バーにリアルタイムの進捗を表示し、バックグラウンド同期を維持します。",
       "enableNotifications": "通知を有効にする",
       "batteryGrantedToast": "バックグラウンド制限なしはすでに有効です。",
-      "batterySettingsOpened": "バッテリー制限なしでTeleDriveのバックグラウンド実行を許可してください。",
+      "batterySettingsOpened": "バッテリー制限なしでMerlinTechのバックグラウンド実行を許可してください。",
       "callout": "<strong>フォアグラウンド転送サービス：</strong> 実行中の転送とバックアップはWi-Fi・CPUロック付きのAndroidフォアグラウンドサービスで動作し、画面ロック中も継続します。"
     },
     "notifications": {
@@ -469,7 +469,7 @@
       "enabledTitle": "転送とバックアップの通知",
       "enabledDescription": "アップロード、ダウンロード、自動バックアップが完了または失敗したときにOS通知を送信します。",
       "backgroundOnlyTitle": "バックグラウンド時のみ通知",
-      "backgroundOnlyDescription": "TeleDriveが開いてフォーカスされているときはシステムバナーをスキップします。",
+      "backgroundOnlyDescription": "MerlinTechが開いてフォーカスされているときはシステムバナーをスキップします。",
       "testBody": "このデバイスでシステム通知が有効です。",
       "testSent": "テスト通知を送信しました。",
       "testFailed": "テスト通知を送信できませんでした。OSの通知設定を確認してください。",
@@ -480,8 +480,8 @@
     "title": "ネットワークとプロキシ",
     "dialogTitle": "Telegram プロキシ設定",
     "description": "Telegram への直接接続が制限されている地域では、MTProto、SOCKS5、または HTTP プロキシを設定してください。",
-    "autoFallbackNote": "カスタムプロキシ未設定時、TeleDrive は Telegram WebSocket、直接 MTProto TCP、システム SOCKS5/HTTP プロキシ間で自動的にフォールバックします。",
-    "desktopOnlyHint": "カスタムプロキシはネイティブの TeleDrive アプリ（Desktop / Android / iOS）で利用できます。",
+    "autoFallbackNote": "カスタムプロキシ未設定時、MerlinTech は Telegram WebSocket、直接 MTProto TCP、システム SOCKS5/HTTP プロキシ間で自動的にフォールバックします。",
+    "desktopOnlyHint": "カスタムプロキシはネイティブの MerlinTech アプリ（Desktop / Android / iOS）で利用できます。",
     "status": {
       "direct": "直接 / 自動ルート",
       "testing": "プロキシ接続をテスト中…",

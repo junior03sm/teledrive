@@ -1,13 +1,13 @@
 {
   "starPrompt": {
-    "title": "Menikmati TeleDrive? ✨",
-    "description": "Jika TeleDrive telah menghemat waktu atau biaya penyimpanan Anda, memberikan ⭐ di GitHub membantu lebih banyak orang menemukannya dan menjaga proyek tetap berjalan.",
+    "title": "Menikmati MerlinTech? ✨",
+    "description": "Jika MerlinTech telah menghemat waktu atau biaya penyimpanan Anda, memberikan ⭐ di GitHub membantu lebih banyak orang menemukannya dan menjaga proyek tetap berjalan.",
     "starButton": "⭐ Beri Bintang di GitHub",
     "maybeLater": "Mungkin nanti",
     "dontAskAgain": "Jangan tanya lagi"
   },
   "whatsNew": {
-    "title": "Apa yang Baru di TeleDrive",
+    "title": "Apa yang Baru di MerlinTech",
     "badge": "v{{version}}",
     "features": [
       "Kunci Biometrik & Keamanan Vault TDE1 — Touch ID, Windows Hello, PIN dinamis, isolasi kunci multi-akun & enkripsi zero-knowledge",
@@ -19,6 +19,6 @@
     "starCta": "Suka pembaruannya? Beri kami ⭐",
     "starButton": "⭐ Beri Bintang di GitHub",
     "close": "Tutup",
-    "subtitle": "Sorotan di TeleDrive v0.1.7"
+    "subtitle": "Sorotan di MerlinTech v0.1.7"
   }
 }

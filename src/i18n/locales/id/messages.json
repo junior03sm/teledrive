@@ -79,7 +79,7 @@
   "indexLoad": {
     "bannerTitle": "Indeks drive untuk sementara tidak tersedia",
     "bannerBodyCached": "File cache Anda ditampilkan. Indeks akan diverifikasi secara otomatis — unggahan dijeda hingga berhasil.",
-    "bannerBodyEmpty": "TeleDrive tidak dapat menjangkau atau memverifikasi indeks drive. Ini biasanya masalah jaringan sementara. Ketuk Coba Lagi.",
+    "bannerBodyEmpty": "MerlinTech tidak dapat menjangkau atau memverifikasi indeks drive. Ini biasanya masalah jaringan sementara. Ketuk Coba Lagi.",
     "retry": "Coba lagi",
     "retrying": "Mencoba lagi...",
     "changesPaused": "Indeks drive belum siap. Perubahan dijeda.",

@@ -348,7 +348,7 @@ export default function StorageSection() {
               <p className="text-xs text-[#747775] dark:text-[#8E918F]">
                 {t(
                   "storage.sync.description",
-                  "How often TeleDrive checks your Telegram channel for updates from other devices.",
+                  "How often MerlinTech checks your Telegram channel for updates from other devices.",
                 )}
               </p>
             </div>

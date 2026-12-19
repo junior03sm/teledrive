@@ -17,10 +17,10 @@
   },
   "language": {
     "title": "Langue",
-    "description": "Choisissez la langue utilisée dans l'interface, les menus et les notifications de TeleDrive.",
+    "description": "Choisissez la langue utilisée dans l'interface, les menus et les notifications de MerlinTech.",
     "activeLanguage": "Langue active",
     "cardDescription": "Sélectionnez votre langue préférée. Les modifications s'appliquent immédiatement dans toute l'application.",
-    "callout": "<strong>Synchronisation instantanée :</strong> TeleDrive enregistre votre choix de langue localement et l'applique automatiquement à toutes les fenêtres et sessions."
+    "callout": "<strong>Synchronisation instantanée :</strong> MerlinTech enregistre votre choix de langue localement et l'applique automatiquement à toutes les fenêtres et sessions."
   },
   "logout": {
     "button": "Se déconnecter",
@@ -52,11 +52,11 @@
     "syncing": "Synchronisation...",
     "syncNow": "Synchroniser maintenant",
     "switchChannel": "Changer de canal",
-    "architecture": "<strong>Stockage cloud décentralisé :</strong> Vos fichiers sont téléversés directement sous forme de documents dans votre canal Telegram privé. TeleDrive maintient un manifeste indexé épinglé dans ce canal afin que vos dossiers et fichiers restent synchronisés.",
+    "architecture": "<strong>Stockage cloud décentralisé :</strong> Vos fichiers sont téléversés directement sous forme de documents dans votre canal Telegram privé. MerlinTech maintient un manifeste indexé épinglé dans ce canal afin que vos dossiers et fichiers restent synchronisés.",
     "switchDialog": {
       "title": "Changer de canal de stockage",
-      "description": "Sélectionnez un autre canal privé Telegram à utiliser pour les fichiers TeleDrive.",
-      "warning": "<strong>Attention :</strong> Le changement de canal réinitialise le cache local. TeleDrive recherchera un manifeste existant ou en créera un nouveau.",
+      "description": "Sélectionnez un autre canal privé Telegram à utiliser pour les fichiers MerlinTech.",
+      "warning": "<strong>Attention :</strong> Le changement de canal réinitialise le cache local. MerlinTech recherchera un manifeste existant ou en créera un nouveau.",
       "cancel": "Annuler",
       "confirm": "Confirmer",
       "selectDescription": "Sélectionnez un canal dont vous êtes administrateur ou saisissez un ID de canal partagé."
@@ -109,7 +109,7 @@
     "cadence": {
       "title": "Fréquence de sauvegarde",
       "active": "Active",
-      "description": "Fréquence à laquelle TeleDrive analyse vos dossiers sources. Seuls les fichiers modifiés sont renvoyés.",
+      "description": "Fréquence à laquelle MerlinTech analyse vos dossiers sources. Seuls les fichiers modifiés sont renvoyés.",
       "off": "Désactivé",
       "every6h": "Toutes les 6 heures",
       "every12h": "Toutes les 12 heures",
@@ -147,7 +147,7 @@
     },
     "progressHint": "Consultez le panneau de progression dans le coin inférieur droit.",
     "cancel": "Annuler",
-    "howItWorks": "<strong>Fonctionnement de la sauvegarde :</strong> TeleDrive analyse les dossiers sélectionnés, compare avec le manifeste local et ne téléverse que les fichiers nouveaux ou modifiés.",
+    "howItWorks": "<strong>Fonctionnement de la sauvegarde :</strong> MerlinTech analyse les dossiers sélectionnés, compare avec le manifeste local et ne téléverse que les fichiers nouveaux ou modifiés.",
     "viewBackups": "Voir les sauvegardes",
     "lastAttempt": "Dernière tentative :",
     "lastAttemptAgo": "il y a {{time}}",
@@ -163,9 +163,9 @@
     "autoDelete": {
       "title": "Supprimer du disque après la sauvegarde",
       "description": "Après chaque sauvegarde, les fichiers de vos dossiers de sauvegarde déjà en sécurité dans Telegram sont supprimés de cet ordinateur. Seuls les fichiers des dossiers listés ci-dessus sont concernés, et un fichier modifié après son envoi est conservé jusqu'à sa prochaine sauvegarde.",
-      "activeWarning": "Activé : les fichiers sauvegardés sont supprimés de cet ordinateur. Restaurez-les depuis TeleDrive si besoin.",
+      "activeWarning": "Activé : les fichiers sauvegardés sont supprimés de cet ordinateur. Restaurez-les depuis MerlinTech si besoin.",
       "confirmTitle": "Supprimer de cet ordinateur les fichiers sauvegardés ?",
-      "confirmBody": "À partir de la prochaine sauvegarde, chaque fichier de ces dossiers déjà présent dans Telegram sera supprimé de votre disque. TeleDrive ne peut pas annuler cette action : la seule copie restante sera celle de Telegram.",
+      "confirmBody": "À partir de la prochaine sauvegarde, chaque fichier de ces dossiers déjà présent dans Telegram sera supprimé de votre disque. MerlinTech ne peut pas annuler cette action : la seule copie restante sera celle de Telegram.",
       "confirm": "Activer et supprimer",
       "cancel": "Annuler"
     },
@@ -183,7 +183,7 @@
   },
   "appearance": {
     "title": "Apparence",
-    "description": "Personnalisez l'aspect visuel de TeleDrive sur votre appareil.",
+    "description": "Personnalisez l'aspect visuel de MerlinTech sur votre appareil.",
     "theme": {
       "title": "Thème de l'interface",
       "description": "Choisissez entre les modes clair et sombre, ou synchronisez avec votre système d'exploitation.",
@@ -196,7 +196,7 @@
     },
     "themeMode": {
       "title": "Mode de thème",
-      "description": "Choisissez si TeleDrive utilise une apparence claire, sombre ou adaptée au système."
+      "description": "Choisissez si MerlinTech utilise une apparence claire, sombre ou adaptée au système."
     },
     "themes": {
       "light": {
@@ -212,7 +212,7 @@
         "description": "Synchronisation automatique avec l'apparence de votre système d'exploitation"
       }
     },
-    "callout": "<strong>Synchronisation des thèmes :</strong> TeleDrive utilise la palette de couleurs HSL de Google Drive en modes clair (`#F8FAFD`) et sombre (`#131314`), garantissant un contraste élevé et réduisant la fatigue oculaire."
+    "callout": "<strong>Synchronisation des thèmes :</strong> MerlinTech utilise la palette de couleurs HSL de Google Drive en modes clair (`#F8FAFD`) et sombre (`#131314`), garantissant un contraste élevé et réduisant la fatigue oculaire."
   },
   "storage": {
     "title": "Stockage et Cache",
@@ -293,7 +293,7 @@
       "title": "Canal de stockage Telegram",
       "connectedId": "ID du canal connecté : {{id}}",
       "switchButton": "Changer de canal",
-      "switchHint": "Si vos fichiers sont dans un autre canal TeleDrive ou personnalisé, sélectionnez-le ci-dessous ou collez son lien, @nom ou ID -100.",
+      "switchHint": "Si vos fichiers sont dans un autre canal MerlinTech ou personnalisé, sélectionnez-le ci-dessous ou collez son lien, @nom ou ID -100.",
       "inputPlaceholder": "Collez un lien, @nom ou ID -100",
       "connectButton": "Connecter",
       "loadingList": "Chargement de vos canaux Telegram…",
@@ -305,9 +305,9 @@
     }
   },
   "about": {
-    "title": "À propos de TeleDrive",
+    "title": "À propos de MerlinTech",
     "description": "Informations sur l'application, licences et contributeurs.",
-    "appTitle": "TeleDrive Desktop",
+    "appTitle": "MerlinTech Desktop",
     "tagline": "Stockage cloud illimité propulsé par votre propre canal privé Telegram.",
     "version": "Version {{version}}",
     "starOnGithub": "Étoiler sur GitHub",
@@ -325,24 +325,24 @@
     "downloadUpdate": "Télécharger la mise à jour",
     "disclaimer": {
       "title": "Avertissement",
-      "body": "TeleDrive est une application cliente open-source indépendante et n'est pas affiliée, autorisée, maintenue, sponsorisée ou approuvée par Telegram FZ-LLC ou l'une de ses filiales."
+      "body": "MerlinTech est une application cliente open-source indépendante et n'est pas affiliée, autorisée, maintenue, sponsorisée ou approuvée par Telegram FZ-LLC ou l'une de ses filiales."
     },
-    "logoAlt": "Logo TeleDrive",
-    "summary": "TeleDrive est un client de disque cloud multiplateforme et open-source alimenté par Telegram. Il associe votre stockage à un canal Telegram privé et organise vos fichiers dans un disque hiérarchique virtuel avec recherche rapide, prévisualisation et synchronisation en temps réel.",
+    "logoAlt": "Logo MerlinTech",
+    "summary": "MerlinTech est un client de disque cloud multiplateforme et open-source alimenté par Telegram. Il associe votre stockage à un canal Telegram privé et organise vos fichiers dans un disque hiérarchique virtuel avec recherche rapide, prévisualisation et synchronisation en temps réel.",
     "architecture": "Architecture de stockage cloud basée sur les canaux",
     "checkingUpdates": "Vérification des mises à jour...",
     "checkUpdates": "Rechercher des mises à jour",
     "toasts": {
       "openLinkFailed": "Échec de l'ouverture du lien.",
       "upToDate": "Vous êtes à jour !",
-      "latestVersion": "TeleDrive v{{version}} est la dernière version."
+      "latestVersion": "MerlinTech v{{version}} est la dernière version."
     }
   },
   "encryption": {
     "title": "Chiffrement Zero-Knowledge (E2EE)",
     "description": "Chiffrez vos fichiers localement en AES-256-GCM avant tout envoi vers Telegram.",
     "setupTitle": "Définir votre phrase secrète",
-    "setupHint": "TeleDrive n'envoie ni ne conserve jamais votre phrase à distance. Conservez une sauvegarde.",
+    "setupHint": "MerlinTech n'envoie ni ne conserve jamais votre phrase à distance. Conservez une sauvegarde.",
     "newPassphrasePlaceholder": "Créer une phrase secrète (min. 6 caractères)",
     "confirmPassphrasePlaceholder": "Confirmer la phrase secrète",
     "passphrasePlaceholder": "Saisissez votre phrase de chiffrement",
@@ -387,16 +387,16 @@
   },
   "security": {
     "title": "Security & App Lock",
-    "description": "Protect TeleDrive on this device when you step away.",
+    "description": "Protect MerlinTech on this device when you step away.",
     "enableLock": "Enable App Lock",
-    "enableLockDesc": "Require authentication whenever TeleDrive is opened or idle.",
+    "enableLockDesc": "Require authentication whenever MerlinTech is opened or idle.",
     "methodHeader": "Unlock Method",
     "methods": {
       "biometricTitle": "Device Password & Biometrics",
       "biometricDesc": "Unlock using Touch ID, Face ID, Windows Hello, or your computer login password. No new password to memorize.",
       "biometricRecommended": "Recommended",
-      "customTitle": "Custom TeleDrive Passcode",
-      "customDesc": "Set a dedicated 4–6 digit numeric PIN or alphanumeric password specifically for TeleDrive.",
+      "customTitle": "Custom MerlinTech Passcode",
+      "customDesc": "Set a dedicated 4–6 digit numeric PIN or alphanumeric password specifically for MerlinTech.",
       "changePasscode": "Change Passcode"
     },
     "cadenceHeader": "Locking Cadence",
@@ -416,7 +416,7 @@
       "privacyShield": "Window Privacy Shield",
       "privacyShieldDesc": "Obfuscate content preview in Mission Control, Alt-Tab, and mobile recents."
     },
-    "shortcutHint": "Tip: You can quickly lock TeleDrive at any time by pressing Cmd+L (macOS) or Ctrl+L (Windows/Linux).",
+    "shortcutHint": "Tip: You can quickly lock MerlinTech at any time by pressing Cmd+L (macOS) or Ctrl+L (Windows/Linux).",
     "toasts": {
       "enabled": "App lock enabled!",
       "disabled": "App lock disabled.",
@@ -442,7 +442,7 @@
       "saveFailed": "Failed to save new passcode."
     },
     "lockScreen": {
-      "title": "TeleDrive is Locked",
+      "title": "MerlinTech is Locked",
       "lockedBadge": "Locked",
       "touchId": "Unlock with Touch ID",
       "faceId": "Unlock with Face ID",
@@ -456,33 +456,33 @@
       "cooldown": "Too many failed attempts. Try again in {{seconds}}s.",
       "forgot": "Forgot passcode?",
       "forgotTitle": "Forgot Your Passcode?",
-      "forgotDescription": "To protect your privacy, TeleDrive cannot recover a forgotten passcode. Resetting it will sign you out of this device and remove the lock. All your files and backups remain completely safe and untouched in your Telegram cloud.",
+      "forgotDescription": "To protect your privacy, MerlinTech cannot recover a forgotten passcode. Resetting it will sign you out of this device and remove the lock. All your files and backups remain completely safe and untouched in your Telegram cloud.",
       "cancel": "Cancel",
       "resetAndLogout": "Sign Out & Reset Lock"
     }
   },
   "general": {
     "title": "Général",
-    "description": "Configurez le démarrage de TeleDrive à l'ouverture de session et son fonctionnement dans la zone de notification.",
+    "description": "Configurez le démarrage de MerlinTech à l'ouverture de session et son fonctionnement dans la zone de notification.",
     "startup": {
       "title": "Démarrage et zone de notification",
       "description": "Gérez indépendamment le lancement automatique et le démarrage silencieux en arrière-plan.",
       "launchAtLogin": {
         "title": "Lancer à l'ouverture de session",
-        "description": "Démarre automatiquement TeleDrive lors de votre connexion afin de maintenir vos sauvegardes planifiées et la synchronisation actives."
+        "description": "Démarre automatiquement MerlinTech lors de votre connexion afin de maintenir vos sauvegardes planifiées et la synchronisation actives."
       },
       "startMinimized": {
         "title": "Démarrer réduit dans la barre d'état",
         "description": "Garde la fenêtre principale masquée dans la zone de notification au lancement sans interrompre votre bureau."
       }
     },
-    "callout": "<strong>Fonctionnement en arrière-plan :</strong> Lorsque TeleDrive démarre silencieusement, il reste actif dans votre zone de notification avec les sauvegardes et la synchronisation en cours. Cliquez sur l'icône ou relancez TeleDrive pour afficher la fenêtre.",
+    "callout": "<strong>Fonctionnement en arrière-plan :</strong> Lorsque MerlinTech démarre silencieusement, il reste actif dans votre zone de notification avec les sauvegardes et la synchronisation en cours. Cliquez sur l'icône ou relancez MerlinTech pour afficher la fenêtre.",
     "toasts": {
-      "launchAtLoginEnabled": "TeleDrive démarrera automatiquement à la connexion.",
-      "launchAtLoginDisabled": "TeleDrive a été retiré des applications au démarrage.",
+      "launchAtLoginEnabled": "MerlinTech démarrera automatiquement à la connexion.",
+      "launchAtLoginDisabled": "MerlinTech a été retiré des applications au démarrage.",
       "launchAtLoginFailed": "Impossible de mettre à jour le démarrage automatique.",
-      "startMinimizedEnabled": "TeleDrive démarrera réduit dans la zone de notification.",
-      "startMinimizedDisabled": "TeleDrive affichera la fenêtre principale au démarrage.",
+      "startMinimizedEnabled": "MerlinTech démarrera réduit dans la zone de notification.",
+      "startMinimizedDisabled": "MerlinTech affichera la fenêtre principale au démarrage.",
       "startMinimizedFailed": "Impossible de mettre à jour l'option de fenêtre au démarrage."
     },
     "android": {
@@ -490,7 +490,7 @@
       "cardTitle": "Transferts en arrière-plan et batterie",
       "cardDescription": "Android peut interrompre les transferts lors du changement d’application ou du verrouillage d’écran sans mode batterie sans restriction.",
       "batteryTitle": "Activité en arrière-plan sans restriction",
-      "batteryDescription": "Exclut TeleDrive du mode Doze d’Android afin que les transferts et sauvegardes continuent écran éteint.",
+      "batteryDescription": "Exclut MerlinTech du mode Doze d’Android afin que les transferts et sauvegardes continuent écran éteint.",
       "statusUnrestricted": "Sans restriction",
       "statusOptimized": "Batterie optimisée",
       "allowUnrestricted": "Autoriser sans restriction",
@@ -498,7 +498,7 @@
       "notificationsDescription": "Affiche la progression en direct dans la barre de notifications Android et maintient la synchronisation active.",
       "enableNotifications": "Activer les notifications",
       "batteryGrantedToast": "L’exécution en arrière-plan sans restriction est déjà activée.",
-      "batterySettingsOpened": "Autorisez TeleDrive à fonctionner en arrière-plan sans restriction de batterie.",
+      "batterySettingsOpened": "Autorisez MerlinTech à fonctionner en arrière-plan sans restriction de batterie.",
       "callout": "<strong>Service de transfert au premier plan :</strong> Les transferts et sauvegardes actifs utilisent un service natif Android avec verrous Wi-Fi et CPU pour continuer même écran verrouillé."
     },
     "notifications": {
@@ -514,7 +514,7 @@
       "enabledTitle": "Alertes de transfert et sauvegarde",
       "enabledDescription": "Envoie une alerte système lorsque les envois, téléchargements ou sauvegardes se terminent ou échouent.",
       "backgroundOnlyTitle": "Notifier uniquement en arrière-plan",
-      "backgroundOnlyDescription": "Ignore les bannières système lorsque TeleDrive est ouvert et au premier plan.",
+      "backgroundOnlyDescription": "Ignore les bannières système lorsque MerlinTech est ouvert et au premier plan.",
       "testBody": "Les notifications système sont actives sur cet appareil.",
       "testSent": "Notification de test envoyée sur votre appareil.",
       "testFailed": "Impossible d’envoyer la notification de test. Vérifiez les permissions système.",
@@ -525,8 +525,8 @@
     "title": "Réseau et proxy",
     "dialogTitle": "Configuration du proxy Telegram",
     "description": "Configurez un proxy MTProto, SOCKS5 ou HTTP si les connexions directes à Telegram sont restreintes dans votre région.",
-    "autoFallbackNote": "Sans proxy personnalisé, TeleDrive bascule automatiquement entre WebSocket, MTProto TCP direct et les proxies système SOCKS5/HTTP.",
-    "desktopOnlyHint": "Les tunnels proxy personnalisés nécessitent l’application native TeleDrive.",
+    "autoFallbackNote": "Sans proxy personnalisé, MerlinTech bascule automatiquement entre WebSocket, MTProto TCP direct et les proxies système SOCKS5/HTTP.",
+    "desktopOnlyHint": "Les tunnels proxy personnalisés nécessitent l’application native MerlinTech.",
     "status": {
       "direct": "Connexion directe / automatique",
       "testing": "Test du proxy en cours…",

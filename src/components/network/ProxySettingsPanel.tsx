@@ -270,7 +270,7 @@ export default function ProxySettingsPanel({
         <div className="text-xs px-3 py-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-900 dark:text-amber-200">
           {t(
             "network.desktopOnlyHint",
-            "Custom MTProto / SOCKS5 proxy tunnels require the native TeleDrive app (Desktop, Android, or iOS)."
+            "Custom MTProto / SOCKS5 proxy tunnels require the native MerlinTech app (Desktop, Android, or iOS)."
           )}
         </div>
       )}

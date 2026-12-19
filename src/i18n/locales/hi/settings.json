@@ -17,10 +17,10 @@
   },
   "language": {
     "title": "भाषा",
-    "description": "TeleDrive इंटरफ़ेस, मेनू और सूचनाओं में उपयोग की जाने वाली भाषा चुनें।",
+    "description": "MerlinTech इंटरफ़ेस, मेनू और सूचनाओं में उपयोग की जाने वाली भाषा चुनें।",
     "activeLanguage": "सक्रिय भाषा",
     "cardDescription": "अपनी पसंदीदा भाषा चुनें। परिवर्तन तुरंत पूरे एप्लिकेशन में लागू होते हैं।",
-    "callout": "<strong>त्वरित सिंक:</strong> TeleDrive आपकी भाषा पसंद को स्थानीय रूप से सहेजता है और इसे स्वचालित रूप से सभी विंडो और सत्रों में लागू करता है।"
+    "callout": "<strong>त्वरित सिंक:</strong> MerlinTech आपकी भाषा पसंद को स्थानीय रूप से सहेजता है और इसे स्वचालित रूप से सभी विंडो और सत्रों में लागू करता है।"
   },
   "logout": {
     "button": "लॉग आउट करें",
@@ -52,10 +52,10 @@
     "syncing": "सिंक हो रहा है...",
     "syncNow": "अभी सिंक करें",
     "switchChannel": "चैनल बदलें",
-    "architecture": "<strong>विकेंद्रीकृत क्लाउड स्टोरेज:</strong> आपकी फ़ाइलें दस्तावेज़ों के रूप में सीधे आपके निजी Telegram चैनल पर अपलोड की जाती हैं। TeleDrive इस चैनल में पिन किए गए अनुक्रमित मैनिफ़ेस्ट को बनाए रखता है।",
+    "architecture": "<strong>विकेंद्रीकृत क्लाउड स्टोरेज:</strong> आपकी फ़ाइलें दस्तावेज़ों के रूप में सीधे आपके निजी Telegram चैनल पर अपलोड की जाती हैं। MerlinTech इस चैनल में पिन किए गए अनुक्रमित मैनिफ़ेस्ट को बनाए रखता है।",
     "switchDialog": {
       "title": "स्टोरेज चैनल बदलें",
-      "description": "TeleDrive फ़ाइलों के लिए उपयोग करने के लिए एक अलग निजी Telegram चैनल चुनें।",
+      "description": "MerlinTech फ़ाइलों के लिए उपयोग करने के लिए एक अलग निजी Telegram चैनल चुनें।",
       "warning": "<strong>चेतावनी:</strong> स्टोरेज चैनल बदलने से स्थानीय कैश रीसेट हो जाता है।",
       "cancel": "रद्द करें",
       "confirm": "पुष्टि करें",
@@ -109,7 +109,7 @@
     "cadence": {
       "title": "बैकअप अंतराल",
       "active": "सक्रिय",
-      "description": "TeleDrive को आपके स्रोत फ़ोल्डरों को कितनी बार पुनः स्कैन करना चाहिए।",
+      "description": "MerlinTech को आपके स्रोत फ़ोल्डरों को कितनी बार पुनः स्कैन करना चाहिए।",
       "off": "बंद",
       "every6h": "प्रत्येक 6 घंटे",
       "every12h": "प्रत्येक 12 घंटे",
@@ -147,7 +147,7 @@
     },
     "progressHint": "नीचे दाएं कोने में प्रगति पैनल देखें।",
     "cancel": "रद्द करें",
-    "howItWorks": "<strong>बैकअप कैसे काम करता है:</strong> TeleDrive आपके द्वारा चुने गए फ़ोल्डरों को स्कैन करता है, स्थानीय मैनिफ़ेस्ट से तुलना करता है, और केवल नई या बदली गई फ़ाइलों को अपलोड करता है।",
+    "howItWorks": "<strong>बैकअप कैसे काम करता है:</strong> MerlinTech आपके द्वारा चुने गए फ़ोल्डरों को स्कैन करता है, स्थानीय मैनिफ़ेस्ट से तुलना करता है, और केवल नई या बदली गई फ़ाइलों को अपलोड करता है।",
     "viewBackups": "बैकअप देखें",
     "lastAttempt": "अंतिम प्रयास:",
     "lastAttemptAgo": "{{time}} पहले",
@@ -163,9 +163,9 @@
     "autoDelete": {
       "title": "बैकअप के बाद डिस्क से हटाएँ",
       "description": "हर बैकअप के बाद, आपके बैकअप फ़ोल्डरों की वे फ़ाइलें जो Telegram में सुरक्षित हैं, इस कंप्यूटर से हटा दी जाती हैं। केवल ऊपर सूचीबद्ध फ़ोल्डरों की फ़ाइलें प्रभावित होती हैं, और अपलोड के बाद बदली गई फ़ाइल दोबारा बैकअप होने तक रखी जाती है।",
-      "activeWarning": "चालू: बैकअप हुई फ़ाइलें इस कंप्यूटर से हटाई जा रही हैं। ज़रूरत पड़ने पर उन्हें TeleDrive से पुनर्स्थापित करें।",
+      "activeWarning": "चालू: बैकअप हुई फ़ाइलें इस कंप्यूटर से हटाई जा रही हैं। ज़रूरत पड़ने पर उन्हें MerlinTech से पुनर्स्थापित करें।",
       "confirmTitle": "बैकअप हुई फ़ाइलें इस कंप्यूटर से हटाएँ?",
-      "confirmBody": "अगले बैकअप से, इन फ़ोल्डरों की हर वह फ़ाइल जो पहले से Telegram में है, आपकी डिस्क से हटा दी जाएगी। TeleDrive इसे पूर्ववत नहीं कर सकता: बची हुई एकमात्र प्रति Telegram वाली होगी।",
+      "confirmBody": "अगले बैकअप से, इन फ़ोल्डरों की हर वह फ़ाइल जो पहले से Telegram में है, आपकी डिस्क से हटा दी जाएगी। MerlinTech इसे पूर्ववत नहीं कर सकता: बची हुई एकमात्र प्रति Telegram वाली होगी।",
       "confirm": "चालू करें और हटाएँ",
       "cancel": "रद्द करें"
     },
@@ -183,7 +183,7 @@
   },
   "appearance": {
     "title": "दिखावट",
-    "description": "अपने डिवाइस पर TeleDrive के दृश्य स्वरूप को अनुकूलित करें।",
+    "description": "अपने डिवाइस पर MerlinTech के दृश्य स्वरूप को अनुकूलित करें।",
     "theme": {
       "title": "इंटरफ़ेस थीम",
       "description": "लाइट और डार्क मोड के बीच चुनें, या अपने ऑपरेटिंग सिस्टम के साथ सिंक करें।",
@@ -196,7 +196,7 @@
     },
     "themeMode": {
       "title": "थीम मोड",
-      "description": "चुनें कि क्या TeleDrive हल्का, गहरा या सिस्टम-अनुकूलित रूप उपयोग करता है।"
+      "description": "चुनें कि क्या MerlinTech हल्का, गहरा या सिस्टम-अनुकूलित रूप उपयोग करता है।"
     },
     "themes": {
       "light": {
@@ -212,7 +212,7 @@
         "description": "स्वचालित रूप से आपके ऑपरेटिंग सिस्टम के रूप के साथ समन्वयित होता है"
       }
     },
-    "callout": "<strong>थीम सिंक्रनाइज़ेशन:</strong> TeleDrive Google Drive के चुनिंदा HSL रंग टोकन का उपयोग करता है, जो उच्च कंट्रास्ट सुनिश्चित करता है और आंखों का तनाव कम करता है।"
+    "callout": "<strong>थीम सिंक्रनाइज़ेशन:</strong> MerlinTech Google Drive के चुनिंदा HSL रंग टोकन का उपयोग करता है, जो उच्च कंट्रास्ट सुनिश्चित करता है और आंखों का तनाव कम करता है।"
   },
   "storage": {
     "title": "स्टोरेज और कैश",
@@ -293,7 +293,7 @@
       "title": "Telegram स्टोरेज चैनल",
       "connectedId": "कनेक्टेड चैनल ID: {{id}}",
       "switchButton": "चैनल बदलें",
-      "switchHint": "यदि आपकी फ़ाइलें किसी अन्य TeleDrive या कस्टम चैनल में हैं, तो नीचे चुनें या उसका लिंक, @username, या -100 ID पेस्ट करें।",
+      "switchHint": "यदि आपकी फ़ाइलें किसी अन्य MerlinTech या कस्टम चैनल में हैं, तो नीचे चुनें या उसका लिंक, @username, या -100 ID पेस्ट करें।",
       "inputPlaceholder": "लिंक, @username, या -100 ID पेस्ट करें",
       "connectButton": "कनेक्ट करें",
       "loadingList": "आपके Telegram चैनल लोड हो रहे हैं…",
@@ -305,9 +305,9 @@
     }
   },
   "about": {
-    "title": "TeleDrive के बारे में",
+    "title": "MerlinTech के बारे में",
     "description": "एप्लिकेशन जानकारी, लाइसेंस और योगदानकर्ता।",
-    "appTitle": "TeleDrive Desktop",
+    "appTitle": "MerlinTech Desktop",
     "tagline": "आपके अपने निजी Telegram चैनल द्वारा संचालित असीमित व्यक्तिगत क्लाउड स्टोरेज।",
     "version": "संस्करण {{version}}",
     "starOnGithub": "GitHub पर Star दें",
@@ -325,24 +325,24 @@
     "downloadUpdate": "अपडेट डाउनलोड करें",
     "disclaimer": {
       "title": "अस्वीकरण",
-      "body": "TeleDrive एक स्वतंत्र ओपन-सोर्स क्लाइंट एप्लिकेशन है और यह Telegram FZ-LLC या इसके किसी सहयोगी द्वारा संबद्ध, अधिकृत, अनुरक्षित, प्रायोजित या समर्थित नहीं है।"
+      "body": "MerlinTech एक स्वतंत्र ओपन-सोर्स क्लाइंट एप्लिकेशन है और यह Telegram FZ-LLC या इसके किसी सहयोगी द्वारा संबद्ध, अधिकृत, अनुरक्षित, प्रायोजित या समर्थित नहीं है।"
     },
-    "logoAlt": "TeleDrive लोगो",
-    "summary": "TeleDrive एक ओपन-सोर्स, क्रॉस-प्लेटफ़ॉर्म क्लाउड ड्राइव क्लाइंट है जो Telegram द्वारा संचालित है। यह आपके फ़ाइल संग्रहण को एक निजी Telegram चैनल में मैप करता है और आपकी फ़ाइलों को तेज़ खोज, पूर्वावलोकन और रीयल-टाइम सिंक्रनाइज़ेशन के साथ व्यवस्थित करता है।",
+    "logoAlt": "MerlinTech लोगो",
+    "summary": "MerlinTech एक ओपन-सोर्स, क्रॉस-प्लेटफ़ॉर्म क्लाउड ड्राइव क्लाइंट है जो Telegram द्वारा संचालित है। यह आपके फ़ाइल संग्रहण को एक निजी Telegram चैनल में मैप करता है और आपकी फ़ाइलों को तेज़ खोज, पूर्वावलोकन और रीयल-टाइम सिंक्रनाइज़ेशन के साथ व्यवस्थित करता है।",
     "architecture": "चैनल-आधारित क्लाउड स्टोरेज आर्किटेक्चर",
     "checkingUpdates": "अपडेट की जांच की जा रही है...",
     "checkUpdates": "अपडेट के लिए जांचें",
     "toasts": {
       "openLinkFailed": "लिंक खोलने में विफल।",
       "upToDate": "आप अप टू डेट हैं!",
-      "latestVersion": "TeleDrive v{{version}} नवीनतम संस्करण है।"
+      "latestVersion": "MerlinTech v{{version}} नवीनतम संस्करण है।"
     }
   },
   "encryption": {
     "title": "ज़ीरो-नॉलेज एन्क्रिप्शन (E2EE)",
     "description": "Telegram पर भेजने से पहले अपने डिवाइस पर AES-256-GCM से फ़ाइलों को एन्क्रिप्ट करें।",
     "setupTitle": "अपना एन्क्रिप्शन पासफ़्रेज़ सेट करें",
-    "setupHint": "TeleDrive आपका पासफ़्रेज़ कभी कहीं भेजता नहीं है। खोया हुआ पासफ़्रेज़ वापस नहीं लाया जा सकता।",
+    "setupHint": "MerlinTech आपका पासफ़्रेज़ कभी कहीं भेजता नहीं है। खोया हुआ पासफ़्रेज़ वापस नहीं लाया जा सकता।",
     "newPassphrasePlaceholder": "पासफ़्रेज़ बनाएं (कम से कम 6 अक्षर)",
     "confirmPassphrasePlaceholder": "पासफ़्रेज़ की पुष्टि करें",
     "passphrasePlaceholder": "एन्क्रिप्शन पासफ़्रेज़ दर्ज करें",
@@ -358,7 +358,7 @@
     "encryptNewTitle": "नए अपलोड एन्क्रिप्ट करें",
     "encryptNewHelp": "नई फ़ाइलें AES-256-GCM में गुमनाम नाम के साथ अपलोड होती हैं।",
     "rememberTitle": "इस डिवाइस पर कुंजी याद रखें",
-    "rememberHelp": "TeleDrive खोलने पर वॉल्ट अपने आप अनलॉक हो जाता है।",
+    "rememberHelp": "MerlinTech खोलने पर वॉल्ट अपने आप अनलॉक हो जाता है।",
     "on": "सक्षम",
     "off": "अक्षम",
     "disableButton": "एन्क्रिप्शन सेटअप अक्षम करें",
@@ -387,16 +387,16 @@
   },
   "security": {
     "title": "Security & App Lock",
-    "description": "Protect TeleDrive on this device when you step away.",
+    "description": "Protect MerlinTech on this device when you step away.",
     "enableLock": "Enable App Lock",
-    "enableLockDesc": "Require authentication whenever TeleDrive is opened or idle.",
+    "enableLockDesc": "Require authentication whenever MerlinTech is opened or idle.",
     "methodHeader": "Unlock Method",
     "methods": {
       "biometricTitle": "Device Password & Biometrics",
       "biometricDesc": "Unlock using Touch ID, Face ID, Windows Hello, or your computer login password. No new password to memorize.",
       "biometricRecommended": "Recommended",
-      "customTitle": "Custom TeleDrive Passcode",
-      "customDesc": "Set a dedicated 4–6 digit numeric PIN or alphanumeric password specifically for TeleDrive.",
+      "customTitle": "Custom MerlinTech Passcode",
+      "customDesc": "Set a dedicated 4–6 digit numeric PIN or alphanumeric password specifically for MerlinTech.",
       "changePasscode": "Change Passcode"
     },
     "cadenceHeader": "Locking Cadence",
@@ -416,7 +416,7 @@
       "privacyShield": "Window Privacy Shield",
       "privacyShieldDesc": "Obfuscate content preview in Mission Control, Alt-Tab, and mobile recents."
     },
-    "shortcutHint": "Tip: You can quickly lock TeleDrive at any time by pressing Cmd+L (macOS) or Ctrl+L (Windows/Linux).",
+    "shortcutHint": "Tip: You can quickly lock MerlinTech at any time by pressing Cmd+L (macOS) or Ctrl+L (Windows/Linux).",
     "toasts": {
       "enabled": "App lock enabled!",
       "disabled": "App lock disabled.",
@@ -442,7 +442,7 @@
       "saveFailed": "Failed to save new passcode."
     },
     "lockScreen": {
-      "title": "TeleDrive is Locked",
+      "title": "MerlinTech is Locked",
       "lockedBadge": "Locked",
       "touchId": "Unlock with Touch ID",
       "faceId": "Unlock with Face ID",
@@ -456,33 +456,33 @@
       "cooldown": "Too many failed attempts. Try again in {{seconds}}s.",
       "forgot": "Forgot passcode?",
       "forgotTitle": "Forgot Your Passcode?",
-      "forgotDescription": "To protect your privacy, TeleDrive cannot recover a forgotten passcode. Resetting it will sign you out of this device and remove the lock. All your files and backups remain completely safe and untouched in your Telegram cloud.",
+      "forgotDescription": "To protect your privacy, MerlinTech cannot recover a forgotten passcode. Resetting it will sign you out of this device and remove the lock. All your files and backups remain completely safe and untouched in your Telegram cloud.",
       "cancel": "Cancel",
       "resetAndLogout": "Sign Out & Reset Lock"
     }
   },
   "general": {
     "title": "सामान्य",
-    "description": "कॉन्फ़िगर करें कि TeleDrive आपके कंप्यूटर के साथ कैसे प्रारंभ होता है और सिस्टम ट्रे में कैसे चलता है।",
+    "description": "कॉन्फ़िगर करें कि MerlinTech आपके कंप्यूटर के साथ कैसे प्रारंभ होता है और सिस्टम ट्रे में कैसे चलता है।",
     "startup": {
       "title": "स्टार्टअप और सिस्टम ट्रे",
       "description": "लॉगिन ऑटोस्टार्ट और बैकग्राउंड ट्रे व्यवहार को स्वतंत्र रूप से नियंत्रित करें।",
       "launchAtLogin": {
         "title": "लॉगिन पर लॉन्च करें",
-        "description": "साइन इन करते ही TeleDrive को स्वचालित रूप से शुरू करें ताकि शेड्यूल किए गए बैकअप और फ़ोल्डर सिंक सक्रिय रहें।"
+        "description": "साइन इन करते ही MerlinTech को स्वचालित रूप से शुरू करें ताकि शेड्यूल किए गए बैकअप और फ़ोल्डर सिंक सक्रिय रहें।"
       },
       "startMinimized": {
         "title": "ट्रे में मिनिमाइज़ करके प्रारंभ करें",
         "description": "लॉन्च होने पर मुख्य विंडो को सिस्टम ट्रे में छिपाकर रखें ताकि आपके डेस्कटॉप में कोई बाधा न आए।"
       }
     },
-    "callout": "<strong>बैकग्राउंड ट्रे संचालन:</strong> जब TeleDrive चुपचाप शुरू होता है, तो यह शेड्यूल्ड बैकअप और सिंक के साथ सिस्टम ट्रे में सक्रिय रहता है। विंडो को सामने लाने के लिए ट्रे आइकन पर क्लिक करें या TeleDrive को फिर से खोलें।",
+    "callout": "<strong>बैकग्राउंड ट्रे संचालन:</strong> जब MerlinTech चुपचाप शुरू होता है, तो यह शेड्यूल्ड बैकअप और सिंक के साथ सिस्टम ट्रे में सक्रिय रहता है। विंडो को सामने लाने के लिए ट्रे आइकन पर क्लिक करें या MerlinTech को फिर से खोलें।",
     "toasts": {
-      "launchAtLoginEnabled": "TeleDrive अब लॉगिन पर स्वचालित रूप से लॉन्च होगा।",
-      "launchAtLoginDisabled": "लॉगिन स्टार्टअप से TeleDrive को हटा दिया गया।",
+      "launchAtLoginEnabled": "MerlinTech अब लॉगिन पर स्वचालित रूप से लॉन्च होगा।",
+      "launchAtLoginDisabled": "लॉगिन स्टार्टअप से MerlinTech को हटा दिया गया।",
       "launchAtLoginFailed": "लॉगिन पर लॉन्च सेटिंग अपडेट नहीं की जा सकी।",
-      "startMinimizedEnabled": "TeleDrive अब सिस्टम ट्रे में मिनिमाइज़ होकर शुरू होगा।",
-      "startMinimizedDisabled": "TeleDrive अब स्टार्टअप पर मुख्य विंडो खोलेगा।",
+      "startMinimizedEnabled": "MerlinTech अब सिस्टम ट्रे में मिनिमाइज़ होकर शुरू होगा।",
+      "startMinimizedDisabled": "MerlinTech अब स्टार्टअप पर मुख्य विंडो खोलेगा।",
       "startMinimizedFailed": "स्टार्टअप विंडो सेटिंग अपडेट नहीं की जा सकी।"
     },
     "android": {
@@ -490,7 +490,7 @@
       "cardTitle": "बैकग्राउंड ट्रांसफ़र और बैटरी",
       "cardDescription": "अनरिस्ट्रिक्टेड बैटरी मोड चालू न होने पर ऐप बदलने या स्क्रीन लॉक करने पर Android ट्रांसफ़र रोक सकता है।",
       "batteryTitle": "अनरिस्ट्रिक्टेड बैकग्राउंड गतिविधि",
-      "batteryDescription": "TeleDrive को Android Doze से छूट दें ताकि स्क्रीन बंद होने पर भी बड़े अपलोड, डाउनलोड और बैकअप जारी रहें।",
+      "batteryDescription": "MerlinTech को Android Doze से छूट दें ताकि स्क्रीन बंद होने पर भी बड़े अपलोड, डाउनलोड और बैकअप जारी रहें।",
       "statusUnrestricted": "अनरिस्ट्रिक्टेड",
       "statusOptimized": "बैटरी ऑप्टिमाइज़्ड",
       "allowUnrestricted": "अनरिस्ट्रिक्टेड अनुमति दें",
@@ -514,7 +514,7 @@
       "enabledTitle": "ट्रांसफ़र और बैकअप अलर्ट",
       "enabledDescription": "अपलोड, डाउनलोड या शेड्यूल बैकअप पूरा होने या त्रुटि आने पर सिस्टम सूचना भेजें।",
       "backgroundOnlyTitle": "केवल बैकग्राउंड में सूचित करें",
-      "backgroundOnlyDescription": "जब TeleDrive खुला और सक्रिय हो तो अतिरिक्त सिस्टम बैनर न दिखाएँ।",
+      "backgroundOnlyDescription": "जब MerlinTech खुला और सक्रिय हो तो अतिरिक्त सिस्टम बैनर न दिखाएँ।",
       "testBody": "इस डिवाइस पर सिस्टम सूचनाएँ सक्रिय हैं।",
       "testSent": "आपके डिवाइस पर परीक्षण सूचना भेजी गई।",
       "testFailed": "परीक्षण सूचना नहीं भेजी जा सकी। सिस्टम अनुमतियाँ जांचें।",
@@ -525,8 +525,8 @@
     "title": "नेटवर्क और प्रॉक्सी",
     "dialogTitle": "Telegram प्रॉक्सी सेटअप",
     "description": "यदि आपके क्षेत्र में Telegram का सीधा कनेक्शन प्रतिबंधित है, तो MTProto, SOCKS5 या HTTP प्रॉक्सी कॉन्फ़िगर करें।",
-    "autoFallbackNote": "कोई कस्टम प्रॉक्सी न होने पर, TeleDrive अपने आप Telegram WebSocket, सीधे MTProto TCP और सिस्टम SOCKS5/HTTP प्रॉक्सी के बीच स्विच करता है।",
-    "desktopOnlyHint": "कस्टम प्रॉक्सी टनल के लिए नेटिव TeleDrive ऐप (Desktop, Android, या iOS) आवश्यक है।",
+    "autoFallbackNote": "कोई कस्टम प्रॉक्सी न होने पर, MerlinTech अपने आप Telegram WebSocket, सीधे MTProto TCP और सिस्टम SOCKS5/HTTP प्रॉक्सी के बीच स्विच करता है।",
+    "desktopOnlyHint": "कस्टम प्रॉक्सी टनल के लिए नेटिव MerlinTech ऐप (Desktop, Android, या iOS) आवश्यक है।",
     "status": {
       "direct": "डायरेक्ट / स्वचालित रूट",
       "testing": "प्रॉक्सी कनेक्शन जाँचा जा रहा है…",

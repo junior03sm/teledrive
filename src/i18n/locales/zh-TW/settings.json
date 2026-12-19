@@ -17,10 +17,10 @@
   },
   "language": {
     "title": "語言",
-    "description": "選擇在 TeleDrive 介面中使用的語言。",
+    "description": "選擇在 MerlinTech 介面中使用的語言。",
     "activeLanguage": "目前語言",
     "cardDescription": "選擇您偏好的語言。變更將立即在所有視圖中生效。",
-    "callout": "<strong>即時同步：</strong>TeleDrive 會在本地儲存您的語言選擇，並自動套用於所有視窗與工作階段。"
+    "callout": "<strong>即時同步：</strong>MerlinTech 會在本地儲存您的語言選擇，並自動套用於所有視窗與工作階段。"
   },
   "logout": {
     "button": "退出",
@@ -52,11 +52,11 @@
     "syncing": "正在同步...",
     "syncNow": "立即同步",
     "switchChannel": "切換頻道",
-    "architecture": "<strong>去中心化雲端儲存</strong>：您的檔案將作為訊息文件直接上傳到您的私人 Telegram 頻道。 TeleDrive 維護固定在此通道中的索引清單，以便您的資料夾和檔案自動保持同步。",
+    "architecture": "<strong>去中心化雲端儲存</strong>：您的檔案將作為訊息文件直接上傳到您的私人 Telegram 頻道。 MerlinTech 維護固定在此通道中的索引清單，以便您的資料夾和檔案自動保持同步。",
     "switchDialog": {
       "title": "切換儲存通道",
-      "description": "選擇用於 TeleDrive 檔案的不同私人 Telegram 頻道。",
-      "warning": "<strong>警告：</strong>切換儲存通道會重置本地快取。 TeleDrive 將在所選渠道中查詢現有清單或建立新清單。",
+      "description": "選擇用於 MerlinTech 檔案的不同私人 Telegram 頻道。",
+      "warning": "<strong>警告：</strong>切換儲存通道會重置本地快取。 MerlinTech 將在所選渠道中查詢現有清單或建立新清單。",
       "cancel": "取消",
       "confirm": "確認",
       "selectDescription": "選擇一個具備管理權限的頻道，或輸入共用頻道的 ID。"
@@ -109,7 +109,7 @@
     "cadence": {
       "title": "備份節奏",
       "active": "積極的",
-      "description": "TeleDrive 應多久重新掃描一次原始檔夾。僅重新上傳更改的檔案。",
+      "description": "MerlinTech 應多久重新掃描一次原始檔夾。僅重新上傳更改的檔案。",
       "off": "離開",
       "every6h": "每 6 小時",
       "every12h": "每12小時一次",
@@ -133,7 +133,7 @@
     "cancel": "取消",
     "running": "正在備份...",
     "runNow": "立即執行備份",
-    "howItWorks": "<strong>備份的工作原理</strong>：TeleDrive 會遍歷您選擇的資料夾，與本地清單進行比較，並僅上傳新的或更改的檔案。",
+    "howItWorks": "<strong>備份的工作原理</strong>：MerlinTech 會遍歷您選擇的資料夾，與本地清單進行比較，並僅上傳新的或更改的檔案。",
     "viewBackups": "檢視備份",
     "toasts": {
       "maxFolders_one": "最多 {{count}} 個原始檔夾。",
@@ -157,9 +157,9 @@
     "autoDelete": {
       "title": "備份後從磁碟刪除",
       "description": "每次備份後，備份資料夾中已安全存放在 Telegram 的檔案會從這台電腦刪除。只影響上方列出的資料夾中的檔案；上傳後又被編輯的檔案會保留，直到再次備份。",
-      "activeWarning": "已開啟：已備份的檔案正從這台電腦刪除。需要時可透過 TeleDrive 還原。",
+      "activeWarning": "已開啟：已備份的檔案正從這台電腦刪除。需要時可透過 MerlinTech 還原。",
       "confirmTitle": "要從這台電腦刪除已備份的檔案嗎？",
-      "confirmBody": "從下次備份開始，這些資料夾中已在 Telegram 的每個檔案都會從磁碟刪除。TeleDrive 無法復原：唯一剩下的副本將是 Telegram 中的那份。",
+      "confirmBody": "從下次備份開始，這些資料夾中已在 Telegram 的每個檔案都會從磁碟刪除。MerlinTech 無法復原：唯一剩下的副本將是 Telegram 中的那份。",
       "confirm": "開啟並刪除",
       "cancel": "取消"
     },
@@ -177,10 +177,10 @@
   },
   "appearance": {
     "title": "外貌",
-    "description": "自定義 TeleDrive 的佈局外觀和顏色主題。",
+    "description": "自定義 MerlinTech 的佈局外觀和顏色主題。",
     "themeMode": {
       "title": "主題模式",
-      "description": "選擇 TeleDrive 是否使用淺色、深色或系統自適應外觀。"
+      "description": "選擇 MerlinTech 是否使用淺色、深色或系統自適應外觀。"
     },
     "themes": {
       "light": {
@@ -196,7 +196,7 @@
         "description": "自動與您的作業系統外觀同步"
       }
     },
-    "callout": "<strong>主題同步</strong>：TeleDrive 在淺色 (`#F8FAFD`) 和深色 (`#131314`) 表面上使用 Google Drive 精選的 HSL 顏色標記，確保高對比度並減少眼睛疲勞。"
+    "callout": "<strong>主題同步</strong>：MerlinTech 在淺色 (`#F8FAFD`) 和深色 (`#131314`) 表面上使用 Google Drive 精選的 HSL 顏色標記，確保高對比度並減少眼睛疲勞。"
   },
   "storage": {
     "title": "貯存",
@@ -257,7 +257,7 @@
       "title": "Telegram 儲存頻道",
       "connectedId": "已連線頻道 ID：{{id}}",
       "switchButton": "切換頻道",
-      "switchHint": "如果檔案位於另一個 TeleDrive 頻道或自訂頻道，請在下方選擇或貼上頻道連結、@使用者名稱或 -100 ID。",
+      "switchHint": "如果檔案位於另一個 MerlinTech 頻道或自訂頻道，請在下方選擇或貼上頻道連結、@使用者名稱或 -100 ID。",
       "inputPlaceholder": "貼上連結、@使用者名稱或 -100 ID",
       "connectButton": "連線",
       "loadingList": "正在載入你的 Telegram 頻道…",
@@ -269,11 +269,11 @@
     }
   },
   "about": {
-    "title": "關於 TeleDrive",
+    "title": "關於 MerlinTech",
     "description": "瞭解有關應用程式、更新和開源專案的更多資訊。",
     "logoAlt": "電信標誌",
     "tagline": "由 Telegram 支援的虛擬雲端儲存客戶端",
-    "summary": "TeleDrive 是一款由 Telegram 提供支援的開源跨平臺雲驅動客戶端。它將您的檔案儲存對映到私有 Telegram 頻道，並將您的檔案組織到虛擬分層驅動器中，並具有快速搜尋、預覽和即時同步功能。",
+    "summary": "MerlinTech 是一款由 Telegram 提供支援的開源跨平臺雲驅動客戶端。它將您的檔案儲存對映到私有 Telegram 頻道，並將您的檔案組織到虛擬分層驅動器中，並具有快速搜尋、預覽和即時同步功能。",
     "starOnGithub": "在 GitHub 上給個 Star",
     "githubRepository": "GitHub 儲存庫",
     "reportIssue": "報告問題",
@@ -285,19 +285,19 @@
     "checkUpdates": "檢查更新",
     "disclaimer": {
       "title": "免責宣告",
-      "body": "TeleDrive 是一款獨立的開源客戶端應用程式，不隸屬於 Telegram FZ-LLC 或其任何附屬公司，也不受其授權、維護、贊助或認可。"
+      "body": "MerlinTech 是一款獨立的開源客戶端應用程式，不隸屬於 Telegram FZ-LLC 或其任何附屬公司，也不受其授權、維護、贊助或認可。"
     },
     "toasts": {
       "openLinkFailed": "無法開啟連結。",
       "upToDate": "你是最新的！",
-      "latestVersion": "TeleDrive v{{version}} 是最新版本。"
+      "latestVersion": "MerlinTech v{{version}} 是最新版本。"
     }
   },
   "encryption": {
     "title": "零知識端對端加密 (E2EE)",
     "description": "檔案在離開裝置前於本機使用 AES-256-GCM 加密，Telegram 頻道內無法檢視明文。",
     "setupTitle": "設定加密密碼片語",
-    "setupHint": "TeleDrive 絕不會上傳或儲存您的密碼片語。請妥善備份，遺失將無法復原。",
+    "setupHint": "MerlinTech 絕不會上傳或儲存您的密碼片語。請妥善備份，遺失將無法復原。",
     "newPassphrasePlaceholder": "建立密碼片語（至少 6 個字元）",
     "confirmPassphrasePlaceholder": "確認密碼片語",
     "passphrasePlaceholder": "輸入加密密碼片語",
@@ -313,7 +313,7 @@
     "encryptNewTitle": "加密新上傳項目",
     "encryptNewHelp": "新檔案將以 AES-256-GCM 封裝並使用匿名檔名上傳。",
     "rememberTitle": "在此裝置上記住金鑰",
-    "rememberHelp": "開啟 TeleDrive 時自動解鎖您的加密保險庫。",
+    "rememberHelp": "開啟 MerlinTech 時自動解鎖您的加密保險庫。",
     "on": "已開啟",
     "off": "已關閉",
     "disableButton": "清除本機加密設定",
@@ -342,16 +342,16 @@
   },
   "security": {
     "title": "Security & App Lock",
-    "description": "Protect TeleDrive on this device when you step away.",
+    "description": "Protect MerlinTech on this device when you step away.",
     "enableLock": "Enable App Lock",
-    "enableLockDesc": "Require authentication whenever TeleDrive is opened or idle.",
+    "enableLockDesc": "Require authentication whenever MerlinTech is opened or idle.",
     "methodHeader": "Unlock Method",
     "methods": {
       "biometricTitle": "Device Password & Biometrics",
       "biometricDesc": "Unlock using Touch ID, Face ID, Windows Hello, or your computer login password. No new password to memorize.",
       "biometricRecommended": "Recommended",
-      "customTitle": "Custom TeleDrive Passcode",
-      "customDesc": "Set a dedicated 4–6 digit numeric PIN or alphanumeric password specifically for TeleDrive.",
+      "customTitle": "Custom MerlinTech Passcode",
+      "customDesc": "Set a dedicated 4–6 digit numeric PIN or alphanumeric password specifically for MerlinTech.",
       "changePasscode": "Change Passcode"
     },
     "cadenceHeader": "Locking Cadence",
@@ -371,7 +371,7 @@
       "privacyShield": "Window Privacy Shield",
       "privacyShieldDesc": "Obfuscate content preview in Mission Control, Alt-Tab, and mobile recents."
     },
-    "shortcutHint": "Tip: You can quickly lock TeleDrive at any time by pressing Cmd+L (macOS) or Ctrl+L (Windows/Linux).",
+    "shortcutHint": "Tip: You can quickly lock MerlinTech at any time by pressing Cmd+L (macOS) or Ctrl+L (Windows/Linux).",
     "toasts": {
       "enabled": "App lock enabled!",
       "disabled": "App lock disabled.",
@@ -397,7 +397,7 @@
       "saveFailed": "Failed to save new passcode."
     },
     "lockScreen": {
-      "title": "TeleDrive is Locked",
+      "title": "MerlinTech is Locked",
       "lockedBadge": "Locked",
       "touchId": "Unlock with Touch ID",
       "faceId": "Unlock with Face ID",
@@ -411,33 +411,33 @@
       "cooldown": "Too many failed attempts. Try again in {{seconds}}s.",
       "forgot": "Forgot passcode?",
       "forgotTitle": "Forgot Your Passcode?",
-      "forgotDescription": "To protect your privacy, TeleDrive cannot recover a forgotten passcode. Resetting it will sign you out of this device and remove the lock. All your files and backups remain completely safe and untouched in your Telegram cloud.",
+      "forgotDescription": "To protect your privacy, MerlinTech cannot recover a forgotten passcode. Resetting it will sign you out of this device and remove the lock. All your files and backups remain completely safe and untouched in your Telegram cloud.",
       "cancel": "Cancel",
       "resetAndLogout": "Sign Out & Reset Lock"
     }
   },
   "general": {
     "title": "一般",
-    "description": "設定 TeleDrive 隨系統開機啟動及系統匣背景執行方式。",
+    "description": "設定 MerlinTech 隨系統開機啟動及系統匣背景執行方式。",
     "startup": {
       "title": "開機啟動與系統匣",
       "description": "獨立控制登入自動啟動與靜默系統匣啟動行為。",
       "launchAtLogin": {
         "title": "登入時自動啟動",
-        "description": "登入系統時自動啟動 TeleDrive，確保排程備份與資料夾同步持續運作。"
+        "description": "登入系統時自動啟動 MerlinTech，確保排程備份與資料夾同步持續運作。"
       },
       "startMinimized": {
         "title": "啟動時最小化至系統匣",
         "description": "啟動時不彈出主視窗搶佔焦點，直接隱藏於系統匣中安靜執行。"
       }
     },
-    "callout": "<strong>背景系統匣運作說明：</strong> 靜默啟動時，TeleDrive 會在系統匣中維持排程備份與同步任務執行。點擊系統匣圖示或再次開啟 TeleDrive 即可喚起主視窗。",
+    "callout": "<strong>背景系統匣運作說明：</strong> 靜默啟動時，MerlinTech 會在系統匣中維持排程備份與同步任務執行。點擊系統匣圖示或再次開啟 MerlinTech 即可喚起主視窗。",
     "toasts": {
-      "launchAtLoginEnabled": "已設定登入時自動啟動 TeleDrive。",
-      "launchAtLoginDisabled": "已從系統登入啟動項目中移除 TeleDrive。",
+      "launchAtLoginEnabled": "已設定登入時自動啟動 MerlinTech。",
+      "launchAtLoginDisabled": "已從系統登入啟動項目中移除 MerlinTech。",
       "launchAtLoginFailed": "無法更新登入自動啟動設定。",
-      "startMinimizedEnabled": "TeleDrive 將在啟動時直接最小化至系統匣。",
-      "startMinimizedDisabled": "TeleDrive 將在啟動時正常開啟主視窗。",
+      "startMinimizedEnabled": "MerlinTech 將在啟動時直接最小化至系統匣。",
+      "startMinimizedDisabled": "MerlinTech 將在啟動時正常開啟主視窗。",
       "startMinimizedFailed": "無法更新啟動視窗設定。"
     },
     "android": {
@@ -445,7 +445,7 @@
       "cardTitle": "背景傳輸與電池",
       "cardDescription": "除非啟用無限制電池模式，否則切換應用程式或鎖定螢幕時 Android 可能會暫停網路傳輸。",
       "batteryTitle": "無限制背景活動",
-      "batteryDescription": "將 TeleDrive 排除在 Android Doze 之外，讓螢幕關閉時仍可繼續大檔案傳輸與備份。",
+      "batteryDescription": "將 MerlinTech 排除在 Android Doze 之外，讓螢幕關閉時仍可繼續大檔案傳輸與備份。",
       "statusUnrestricted": "無限制",
       "statusOptimized": "已最佳化電池",
       "allowUnrestricted": "允許無限制",
@@ -453,7 +453,7 @@
       "notificationsDescription": "在 Android 通知列顯示即時上傳與下載進度並維持背景同步。",
       "enableNotifications": "啟用通知",
       "batteryGrantedToast": "無限制背景執行已啟用。",
-      "batterySettingsOpened": "請允許 TeleDrive 在不受電池限制的情況下於背景執行。",
+      "batterySettingsOpened": "請允許 MerlinTech 在不受電池限制的情況下於背景執行。",
       "callout": "<strong>前景傳輸服務：</strong> 進行中的上傳、下載與備份透過帶有 Wi-Fi 與 CPU 喚醒鎖的 Android 原生前景服務運作，切換應用程式或鎖定螢幕後仍會繼續。"
     },
     "notifications": {
@@ -469,7 +469,7 @@
       "enabledTitle": "傳輸與備份警示",
       "enabledDescription": "上傳、下載或排程備份完成或發生錯誤時發送系統通知。",
       "backgroundOnlyTitle": "僅在背景時通知",
-      "backgroundOnlyDescription": "當 TeleDrive 開啟並處於焦點時略過系統橫幅通知。",
+      "backgroundOnlyDescription": "當 MerlinTech 開啟並處於焦點時略過系統橫幅通知。",
       "testBody": "此裝置上的系統通知已啟用。",
       "testSent": "已發送測試通知到您的裝置。",
       "testFailed": "無法發送測試通知，請檢查系統通知權限。",
@@ -480,8 +480,8 @@
     "title": "網路與代理",
     "dialogTitle": "Telegram 代理設定",
     "description": "當所在地區限制直接連線至 Telegram 時，可設定 MTProto、SOCKS5 或 HTTP 代理。",
-    "autoFallbackNote": "未設定自訂代理時，TeleDrive 會在 Telegram WebSocket、直連 MTProto TCP 與系統 SOCKS5/HTTP 代理間自動切換。",
-    "desktopOnlyHint": "自訂代理通道需使用原生 TeleDrive 應用程式（桌面、Android 或 iOS）。",
+    "autoFallbackNote": "未設定自訂代理時，MerlinTech 會在 Telegram WebSocket、直連 MTProto TCP 與系統 SOCKS5/HTTP 代理間自動切換。",
+    "desktopOnlyHint": "自訂代理通道需使用原生 MerlinTech 應用程式（桌面、Android 或 iOS）。",
     "status": {
       "direct": "直連 / 自動路由",
       "testing": "正在測試代理連線…",

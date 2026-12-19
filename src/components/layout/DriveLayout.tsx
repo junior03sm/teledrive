@@ -753,7 +753,7 @@ export default function DriveLayout() {
     if (path === "/drive/trash") return t("nav.trash");
     if (path.startsWith("/drive/backups")) return t("nav.backups");
     if (path.startsWith("/settings")) return t("nav.settings");
-    return "TeleDrive";
+    return "MerlinTech";
   }, [location.pathname, t]);
 
   const theme = useUIStore((state) => state.theme);
@@ -826,7 +826,7 @@ export default function DriveLayout() {
                           className="h-8 w-8 object-contain shrink-0"
                         />
                         <span className="text-xl font-bold tracking-tight text-foreground">
-                          TeleDrive
+                          MerlinTech
                         </span>
                       </div>
                     </div>
@@ -899,7 +899,7 @@ export default function DriveLayout() {
                 className="h-8 w-8 object-contain shrink-0 transition-transform duration-200 group-hover:scale-105"
               />
               <span className="hidden sm:inline-block text-xl font-semibold tracking-tight text-foreground">
-                TeleDrive
+                MerlinTech
               </span>
             </Link>
           </div>
@@ -927,8 +927,8 @@ export default function DriveLayout() {
                 size="icon"
                 onClick={lockNow}
                 className="h-10 w-10 rounded-full hover:bg-muted text-muted-foreground flex cursor-pointer outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B57D0]/50 dark:focus-visible:ring-[#8ab4f8]/50 focus-visible:ring-offset-1 focus-visible:ring-offset-background"
-                title={`${t("header.lock", "Lock TeleDrive")} (${modKey}+L)`}
-                aria-label={`${t("header.lock", "Lock TeleDrive")} (${modKey}+L)`}
+                title={`${t("header.lock", "Lock MerlinTech")} (${modKey}+L)`}
+                aria-label={`${t("header.lock", "Lock MerlinTech")} (${modKey}+L)`}
               >
                 <Lock className="h-5 w-5" />
               </Button>

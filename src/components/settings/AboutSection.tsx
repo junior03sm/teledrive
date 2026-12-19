@@ -83,14 +83,14 @@ export default function AboutSection() {
         toast.info(t("about.toasts.updateAvailable", "Update Available!"), {
           description: t("about.toasts.updateAvailableDesc", {
             version: res.latestVersion,
-            defaultValue: `TeleDrive v${res.latestVersion} is available for download.`,
+            defaultValue: `MerlinTech v${res.latestVersion} is available for download.`,
           }),
         });
       } else if (res.success) {
         toast.success(t("about.toasts.upToDate", "You're up to date!"), {
           description: t("about.toasts.latestVersion", {
             version,
-            defaultValue: `TeleDrive v${version} is the latest version.`,
+            defaultValue: `MerlinTech v${version} is the latest version.`,
           }),
         });
       } else {
@@ -133,7 +133,7 @@ export default function AboutSection() {
           <div className="space-y-1">
             <div className="flex items-center gap-2.5">
               <h4 className="text-base font-semibold text-[#1F1F1F] dark:text-[#E3E3E3]">
-                TeleDrive
+                MerlinTech
               </h4>
               <button
                 type="button"

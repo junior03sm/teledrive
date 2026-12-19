@@ -79,7 +79,7 @@
   "indexLoad": {
     "bannerTitle": "雲端硬碟索引暫時不可用",
     "bannerBodyCached": "目前顯示本機快取檔案。索引將自動重新驗證——上傳已暫停，直到驗證成功。",
-    "bannerBodyEmpty": "TeleDrive 無法存取或驗證雲端硬碟索引。這通常是暫時性網路問題，請點選重試。",
+    "bannerBodyEmpty": "MerlinTech 無法存取或驗證雲端硬碟索引。這通常是暫時性網路問題，請點選重試。",
     "retry": "重試",
     "retrying": "重試中...",
     "changesPaused": "雲端硬碟索引尚未就緒。變更已暫停。",

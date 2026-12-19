@@ -1,13 +1,13 @@
 {
   "starPrompt": {
-    "title": "Gefällt dir TeleDrive? ✨",
-    "description": "Wenn TeleDrive dir Zeit oder Speicherkosten gespart hat, hilft ein ⭐ auf GitHub dabei, das Projekt bekannt zu machen und am Leben zu halten.",
+    "title": "Gefällt dir MerlinTech? ✨",
+    "description": "Wenn MerlinTech dir Zeit oder Speicherkosten gespart hat, hilft ein ⭐ auf GitHub dabei, das Projekt bekannt zu machen und am Leben zu halten.",
     "starButton": "⭐ Auf GitHub bewerten",
     "maybeLater": "Vielleicht später",
     "dontAskAgain": "Nicht mehr fragen"
   },
   "whatsNew": {
-    "title": "Was ist neu in TeleDrive",
+    "title": "Was ist neu in MerlinTech",
     "badge": "v{{version}}",
     "features": [
       "Biometrie-Sperre & TDE1-Vault — Touch ID, Windows Hello, dynamische PIN, isolierte Multi-Konto-Schlüssel & Ende-zu-Ende-Verschlüsselung",
@@ -19,6 +19,6 @@
     "starCta": "Gefällt dir das Update? Gib uns ein ⭐",
     "starButton": "⭐ Auf GitHub bewerten",
     "close": "Schließen",
-    "subtitle": "Highlights in TeleDrive v0.1.7"
+    "subtitle": "Highlights in MerlinTech v0.1.7"
   }
 }

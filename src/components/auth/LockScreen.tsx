@@ -263,16 +263,16 @@ export function LockScreen() {
 
   return (
     <div className="fixed inset-0 z-50 flex flex-col items-center justify-between pt-[max(1rem,var(--safe-area-top,0px))] pb-[max(1rem,var(--safe-area-bottom,0px))] pl-[max(1rem,var(--safe-area-left,0px))] pr-[max(1rem,var(--safe-area-right,0px))] sm:p-10 select-none bg-white/95 dark:bg-[#090A0D]/95 backdrop-blur-3xl animate-in fade-in duration-200 overflow-y-auto overscroll-contain">
-      {/* Top TeleDrive emblem & header */}
+      {/* Top MerlinTech emblem & header */}
       <div className="w-full flex items-center justify-between max-w-sm sm:max-w-md shrink-0 mb-2">
         <div className="flex items-center gap-2.5">
           <img
             src="/teledrive.png"
-            alt="TeleDrive"
+            alt="MerlinTech"
             className="h-8 w-8 object-contain shrink-0 drop-shadow-sm"
           />
           <span className="text-base font-semibold tracking-tight text-slate-900 dark:text-white">
-            TeleDrive
+            MerlinTech
           </span>
         </div>
 
@@ -301,7 +301,7 @@ export function LockScreen() {
         </div>
 
         <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white mb-1">
-          {t("security.lockScreen.title", "TeleDrive is Locked")}
+          {t("security.lockScreen.title", "MerlinTech is Locked")}
         </h1>
 
         {phoneNumber && (
@@ -453,7 +453,7 @@ export function LockScreen() {
             <DialogDescription>
               {t(
                 "security.lockScreen.forgotDescription",
-                "To protect your privacy, TeleDrive cannot recover a forgotten passcode. Resetting it will sign you out of this device and remove the lock. All your files and backups remain completely safe and untouched in your Telegram cloud."
+                "To protect your privacy, MerlinTech cannot recover a forgotten passcode. Resetting it will sign you out of this device and remove the lock. All your files and backups remain completely safe and untouched in your Telegram cloud."
               )}
             </DialogDescription>
           </DialogHeader>

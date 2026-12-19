@@ -364,7 +364,7 @@ class MainActivity : TauriActivity() {
       }
       val alertsChannel = NotificationChannel(
         "teledrive_alerts",
-        "TeleDrive Notifications",
+        "MerlinTech Notifications",
         NotificationManager.IMPORTANCE_DEFAULT
       ).apply {
         description = "General notifications and storage alerts"

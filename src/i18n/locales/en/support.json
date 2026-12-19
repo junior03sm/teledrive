@@ -1,13 +1,13 @@
 {
   "starPrompt": {
-    "title": "Enjoying TeleDrive? ✨",
-    "description": "If TeleDrive has saved you time or storage costs, leaving a ⭐ on GitHub helps more people discover it and keeps the project alive.",
+    "title": "Enjoying MerlinTech? ✨",
+    "description": "If MerlinTech has saved you time or storage costs, leaving a ⭐ on GitHub helps more people discover it and keeps the project alive.",
     "starButton": "⭐ Star on GitHub",
     "maybeLater": "Maybe later",
     "dontAskAgain": "Don't ask again"
   },
   "whatsNew": {
-    "title": "What's New in TeleDrive",
+    "title": "What's New in MerlinTech",
     "badge": "v{{version}}",
     "features": [
       "Biometric App Lock & TDE1 Vault — Touch ID, Windows Hello, dynamic PIN lock, isolated multi-account keys & zero-knowledge encryption",
@@ -19,6 +19,6 @@
     "starCta": "Love the update? Give us a ⭐",
     "starButton": "⭐ Star on GitHub",
     "close": "Close",
-    "subtitle": "Highlights in TeleDrive v0.1.7"
+    "subtitle": "Highlights in MerlinTech v0.1.7"
   }
 }

@@ -240,7 +240,7 @@ function buildCompletionSummary(snapshot: AndroidTransferSnapshot): {
           summaryBody:
             uploadDone === 1 && lastUpload
               ? lastUpload.name
-              : `${uploadDone} files uploaded to TeleDrive`,
+              : `${uploadDone} files uploaded to MerlinTech`,
         };
       }
       if (downloadDone > 0 && uploadDone === 0) {
@@ -344,7 +344,7 @@ export function buildAndroidTransferNotification(
     }
     return {
       active: true,
-      title: "TeleDrive transfers active",
+      title: "MerlinTech transfers active",
       body: `${parts.join(" · ")}${progress > 0 ? ` (${progress}%)` : ""}`,
       progress,
       indeterminate: progress === 0,

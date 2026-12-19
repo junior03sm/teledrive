@@ -79,7 +79,7 @@
   "indexLoad": {
     "bannerTitle": "云盘索引暂时不可用",
     "bannerBodyCached": "正在显示本地缓存文件。索引将自动重新验证——上传已暂停，直到验证成功。",
-    "bannerBodyEmpty": "TeleDrive 无法访问或验证云盘索引。这通常是临时性网络问题，请点击重试。",
+    "bannerBodyEmpty": "MerlinTech 无法访问或验证云盘索引。这通常是临时性网络问题，请点击重试。",
     "retry": "重试",
     "retrying": "正在重试...",
     "changesPaused": "云盘索引尚未就绪。更改已暂停。",

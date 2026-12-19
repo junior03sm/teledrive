@@ -387,7 +387,7 @@ export default function BackupSection() {
                     <p className="text-[11px] text-amber-800/90 dark:text-amber-300/90 leading-relaxed">
                       {t(
                         "general.android.batteryDescription",
-                        "Exempt TeleDrive from Android Doze so large uploads, downloads, and backups continue while the screen is off."
+                        "Exempt MerlinTech from Android Doze so large uploads, downloads, and backups continue while the screen is off."
                       )}
                     </p>
                   </div>
@@ -494,7 +494,7 @@ export default function BackupSection() {
                     <p className="text-[11px] text-amber-800/90 dark:text-amber-300/90 leading-relaxed">
                       {t(
                         "general.android.batteryDescription",
-                        "Exempt TeleDrive from Android Doze so large uploads, downloads, and backups continue while the screen is off."
+                        "Exempt MerlinTech from Android Doze so large uploads, downloads, and backups continue while the screen is off."
                       )}
                     </p>
                   </div>
@@ -652,7 +652,7 @@ export default function BackupSection() {
                     <p className="text-[11px] text-amber-800/90 dark:text-amber-300/90 leading-relaxed">
                       {t(
                         "general.android.batteryDescription",
-                        "Exempt TeleDrive from Android Doze so large uploads, downloads, and backups continue while the screen is off."
+                        "Exempt MerlinTech from Android Doze so large uploads, downloads, and backups continue while the screen is off."
                       )}
                     </p>
                   </div>
@@ -869,7 +869,7 @@ export default function BackupSection() {
                     <p className="text-[11px] text-amber-800/90 dark:text-amber-300/90 leading-relaxed">
                       {t(
                         "general.android.batteryDescription",
-                        "Exempt TeleDrive from Android Doze so large uploads, downloads, and backups continue while the screen is off."
+                        "Exempt MerlinTech from Android Doze so large uploads, downloads, and backups continue while the screen is off."
                       )}
                     </p>
                   </div>
