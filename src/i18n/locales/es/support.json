@@ -1,13 +1,13 @@
 {
   "starPrompt": {
-    "title": "¿Disfrutando de TeleDrive? ✨",
-    "description": "Si TeleDrive te ha ahorrado tiempo o costes de almacenamiento, dejar una ⭐ en GitHub ayuda a que más personas lo descubran y mantiene el proyecto vivo.",
+    "title": "¿Disfrutando de MerlinTech? ✨",
+    "description": "Si MerlinTech te ha ahorrado tiempo o costes de almacenamiento, dejar una ⭐ en GitHub ayuda a que más personas lo descubran y mantiene el proyecto vivo.",
     "starButton": "⭐ Destacar en GitHub",
     "maybeLater": "Quizás más tarde",
     "dontAskAgain": "No volver a preguntar"
   },
   "whatsNew": {
-    "title": "Novedades en TeleDrive",
+    "title": "Novedades en MerlinTech",
     "badge": "v{{version}}",
     "features": [
       "Bloqueo Biométrico y Bóveda TDE1 — Touch ID, Windows Hello, PIN dinámico, claves multicuenta aisladas y cifrado de conocimiento cero",
@@ -19,6 +19,6 @@
     "starCta": "¿Te gusta la actualización? Danos una ⭐",
     "starButton": "⭐ Destacar en GitHub",
     "close": "Cerrar",
-    "subtitle": "Novedades en TeleDrive v0.1.7"
+    "subtitle": "Novedades en MerlinTech v0.1.7"
   }
 }

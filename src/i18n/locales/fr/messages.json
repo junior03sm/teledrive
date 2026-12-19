@@ -79,7 +79,7 @@
   "indexLoad": {
     "bannerTitle": "Index du drive temporairement indisponible",
     "bannerBodyCached": "Affichage de vos fichiers en cache. L'index sera vérifié automatiquement — les envois sont suspendus jusqu'au succès.",
-    "bannerBodyEmpty": "TeleDrive n'a pas pu atteindre ou vérifier l'index du drive. Il s'agit généralement d'un problème réseau temporaire. Appuyez sur Réessayer.",
+    "bannerBodyEmpty": "MerlinTech n'a pas pu atteindre ou vérifier l'index du drive. Il s'agit généralement d'un problème réseau temporaire. Appuyez sur Réessayer.",
     "retry": "Réessayer",
     "retrying": "Nouvel essai...",
     "changesPaused": "L'index du drive n'est pas encore prêt. Les modifications sont suspendues.",

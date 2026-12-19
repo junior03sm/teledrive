@@ -380,7 +380,7 @@ export function getCachedProxySettings(): ProxySettings | null {
 
 export async function saveProxySettings(settings: ProxySettings): Promise<ProxySettings> {
   if (!isProxySupported()) {
-    throw new Error("Custom proxy settings are only supported in the native TeleDrive app.");
+    throw new Error("Custom proxy settings are only supported in the native MerlinTech app.");
   }
   const saved = await invoke<ProxySettings>("save_proxy_settings", { settings });
   notifyProxyListeners(saved);
@@ -392,7 +392,7 @@ export async function testProxyConnection(settings: ProxySettings): Promise<Test
     return {
       ok: false,
       latencyMs: 0,
-      message: "Proxy testing is only available in the native TeleDrive app.",
+      message: "Proxy testing is only available in the native MerlinTech app.",
     };
   }
   return invoke<TestProxyResult>("test_proxy_connection", { settings });

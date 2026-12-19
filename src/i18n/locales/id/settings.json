@@ -17,10 +17,10 @@
   },
   "language": {
     "title": "Bahasa",
-    "description": "Pilih bahasa yang digunakan di seluruh antarmuka, menu, dan notifikasi TeleDrive.",
+    "description": "Pilih bahasa yang digunakan di seluruh antarmuka, menu, dan notifikasi MerlinTech.",
     "activeLanguage": "Bahasa Aktif",
     "cardDescription": "Pilih bahasa preferensi Anda. Perubahan langsung berlaku di seluruh aplikasi.",
-    "callout": "<strong>Sinkronisasi Instan:</strong> TeleDrive menyimpan preferensi bahasa Anda secara lokal dan menerapkannya secara otomatis ke semua jendela dan sesi."
+    "callout": "<strong>Sinkronisasi Instan:</strong> MerlinTech menyimpan preferensi bahasa Anda secara lokal dan menerapkannya secara otomatis ke semua jendela dan sesi."
   },
   "logout": {
     "button": "Keluar",
@@ -52,11 +52,11 @@
     "syncing": "Menyinkronkan...",
     "syncNow": "Sinkronkan Sekarang",
     "switchChannel": "Ganti Saluran",
-    "architecture": "<strong>Penyimpanan cloud terdesentralisasi:</strong> Berkas Anda diunggah sebagai dokumen pesan langsung ke saluran Telegram pribadi Anda. TeleDrive mempertahankan manifes terindeks yang disematkan di saluran ini agar berkas Anda selalu sinkron.",
+    "architecture": "<strong>Penyimpanan cloud terdesentralisasi:</strong> Berkas Anda diunggah sebagai dokumen pesan langsung ke saluran Telegram pribadi Anda. MerlinTech mempertahankan manifes terindeks yang disematkan di saluran ini agar berkas Anda selalu sinkron.",
     "switchDialog": {
       "title": "Ganti Saluran Penyimpanan",
-      "description": "Pilih saluran Telegram pribadi yang berbeda untuk digunakan pada berkas TeleDrive.",
-      "warning": "<strong>Peringatan:</strong> Mengganti saluran penyimpanan akan mengatur ulang cache lokal. TeleDrive akan mencari manifes yang ada atau membuat yang baru.",
+      "description": "Pilih saluran Telegram pribadi yang berbeda untuk digunakan pada berkas MerlinTech.",
+      "warning": "<strong>Peringatan:</strong> Mengganti saluran penyimpanan akan mengatur ulang cache lokal. MerlinTech akan mencari manifes yang ada atau membuat yang baru.",
       "cancel": "Batal",
       "confirm": "Konfirmasi",
       "selectDescription": "Pilih salah satu saluran admin Anda atau masukkan ID saluran untuk berbagi file antar akun."
@@ -109,7 +109,7 @@
     "cadence": {
       "title": "Frekuensi pencadangan",
       "active": "Aktif",
-      "description": "Seberapa sering TeleDrive harus memindai ulang folder sumber Anda. Hanya berkas yang berubah yang diunggah ulang.",
+      "description": "Seberapa sering MerlinTech harus memindai ulang folder sumber Anda. Hanya berkas yang berubah yang diunggah ulang.",
       "off": "Nonaktif",
       "every6h": "Setiap 6 jam",
       "every12h": "Setiap 12 jam",
@@ -147,7 +147,7 @@
     },
     "progressHint": "Lihat panel progres di sudut kanan bawah.",
     "cancel": "Batal",
-    "howItWorks": "<strong>Cara kerja pencadangan:</strong> TeleDrive memindai folder yang Anda pilih, membandingkannya dengan manifes lokal, dan hanya mengunggah file baru atau yang diubah.",
+    "howItWorks": "<strong>Cara kerja pencadangan:</strong> MerlinTech memindai folder yang Anda pilih, membandingkannya dengan manifes lokal, dan hanya mengunggah file baru atau yang diubah.",
     "viewBackups": "Lihat Cadangan",
     "lastAttempt": "Upaya terakhir:",
     "lastAttemptAgo": "{{time}} yang lalu",
@@ -163,9 +163,9 @@
     "autoDelete": {
       "title": "Hapus dari disk setelah dicadangkan",
       "description": "Setelah setiap pencadangan, file dari folder cadangan Anda yang sudah aman di Telegram dihapus dari komputer ini. Hanya file di folder yang tercantum di atas yang terpengaruh, dan file yang diubah setelah diunggah tetap disimpan hingga dicadangkan lagi.",
-      "activeWarning": "Aktif: file yang sudah dicadangkan sedang dihapus dari komputer ini. Pulihkan dari TeleDrive bila perlu.",
+      "activeWarning": "Aktif: file yang sudah dicadangkan sedang dihapus dari komputer ini. Pulihkan dari MerlinTech bila perlu.",
       "confirmTitle": "Hapus file yang sudah dicadangkan dari komputer ini?",
-      "confirmBody": "Mulai pencadangan berikutnya, setiap file di folder ini yang sudah ada di Telegram akan dihapus dari disk Anda. TeleDrive tidak dapat membatalkannya: satu-satunya salinan yang tersisa adalah yang ada di Telegram.",
+      "confirmBody": "Mulai pencadangan berikutnya, setiap file di folder ini yang sudah ada di Telegram akan dihapus dari disk Anda. MerlinTech tidak dapat membatalkannya: satu-satunya salinan yang tersisa adalah yang ada di Telegram.",
       "confirm": "Aktifkan dan hapus",
       "cancel": "Batal"
     },
@@ -183,7 +183,7 @@
   },
   "appearance": {
     "title": "Tampilan",
-    "description": "Sesuaikan tampilan visual TeleDrive di perangkat Anda.",
+    "description": "Sesuaikan tampilan visual MerlinTech di perangkat Anda.",
     "theme": {
       "title": "Tema Antarmuka",
       "description": "Pilih antara mode terang dan gelap, atau sesuaikan dengan sistem operasi Anda.",
@@ -196,7 +196,7 @@
     },
     "themeMode": {
       "title": "Mode Tema",
-      "description": "Pilih apakah TeleDrive menggunakan tampilan terang, gelap, atau adaptif sistem."
+      "description": "Pilih apakah MerlinTech menggunakan tampilan terang, gelap, atau adaptif sistem."
     },
     "themes": {
       "light": {
@@ -212,7 +212,7 @@
         "description": "Secara otomatis disinkronkan dengan tampilan sistem operasi Anda"
       }
     },
-    "callout": "<strong>Sinkronisasi Tema:</strong> TeleDrive menggunakan token warna HSL Google Drive di permukaan terang (`#F8FAFD`) dan gelap (`#131314`), memastikan kontras tinggi dan mengurangi ketegangan mata."
+    "callout": "<strong>Sinkronisasi Tema:</strong> MerlinTech menggunakan token warna HSL Google Drive di permukaan terang (`#F8FAFD`) dan gelap (`#131314`), memastikan kontras tinggi dan mengurangi ketegangan mata."
   },
   "storage": {
     "title": "Penyimpanan & Cache",
@@ -293,7 +293,7 @@
       "title": "Channel Penyimpanan Telegram",
       "connectedId": "ID channel terhubung: {{id}}",
       "switchButton": "Ganti Channel",
-      "switchHint": "Jika file Anda ada di channel TeleDrive lain atau channel khusus, pilih di bawah atau tempel tautan, @username, atau ID -100.",
+      "switchHint": "Jika file Anda ada di channel MerlinTech lain atau channel khusus, pilih di bawah atau tempel tautan, @username, atau ID -100.",
       "inputPlaceholder": "Tempel tautan, @username, atau ID -100",
       "connectButton": "Hubungkan",
       "loadingList": "Memuat channel Telegram Anda…",
@@ -305,9 +305,9 @@
     }
   },
   "about": {
-    "title": "Tentang TeleDrive",
+    "title": "Tentang MerlinTech",
     "description": "Informasi aplikasi, lisensi, dan kontributor.",
-    "appTitle": "TeleDrive Desktop",
+    "appTitle": "MerlinTech Desktop",
     "tagline": "Penyimpanan cloud pribadi tanpa batas didukung oleh saluran Telegram pribadi Anda sendiri.",
     "version": "Versi {{version}}",
     "starOnGithub": "Beri bintang di GitHub",
@@ -325,24 +325,24 @@
     "downloadUpdate": "Unduh Pembaruan",
     "disclaimer": {
       "title": "Penafian",
-      "body": "TeleDrive adalah aplikasi klien sumber terbuka independen dan tidak berafiliasi, diotorisasi, dikelola, disponsori, atau didukung oleh Telegram FZ-LLC atau afiliasinya."
+      "body": "MerlinTech adalah aplikasi klien sumber terbuka independen dan tidak berafiliasi, diotorisasi, dikelola, disponsori, atau didukung oleh Telegram FZ-LLC atau afiliasinya."
     },
-    "logoAlt": "Logo TeleDrive",
-    "summary": "TeleDrive adalah klien drive cloud lintas platform sumber terbuka yang didukung oleh Telegram. Ini memetakan penyimpanan file Anda ke saluran Telegram pribadi dan mengatur file Anda ke dalam drive virtual dengan pencarian cepat, pratinjau, dan sinkronisasi waktu nyata.",
+    "logoAlt": "Logo MerlinTech",
+    "summary": "MerlinTech adalah klien drive cloud lintas platform sumber terbuka yang didukung oleh Telegram. Ini memetakan penyimpanan file Anda ke saluran Telegram pribadi dan mengatur file Anda ke dalam drive virtual dengan pencarian cepat, pratinjau, dan sinkronisasi waktu nyata.",
     "architecture": "Arsitektur penyimpanan cloud berbasis saluran",
     "checkingUpdates": "Memeriksa pembaruan...",
     "checkUpdates": "Periksa Pembaruan",
     "toasts": {
       "openLinkFailed": "Gagal membuka tautan.",
       "upToDate": "Aplikasi sudah versi terbaru!",
-      "latestVersion": "TeleDrive v{{version}} adalah versi terbaru."
+      "latestVersion": "MerlinTech v{{version}} adalah versi terbaru."
     }
   },
   "encryption": {
     "title": "Enkripsi Zero-Knowledge (E2EE)",
     "description": "Enkripsi file secara lokal dengan AES-256-GCM sebelum dikirim ke Telegram.",
     "setupTitle": "Atur Frasa Sandi Enkripsi",
-    "setupHint": "TeleDrive tidak pernah mengirim atau menyimpan frasa sandi Anda di server mana pun.",
+    "setupHint": "MerlinTech tidak pernah mengirim atau menyimpan frasa sandi Anda di server mana pun.",
     "newPassphrasePlaceholder": "Buat frasa sandi (min. 6 karakter)",
     "confirmPassphrasePlaceholder": "Konfirmasi frasa sandi",
     "passphrasePlaceholder": "Masukkan frasa sandi enkripsi",
@@ -358,7 +358,7 @@
     "encryptNewTitle": "Enkripsi unggahan baru",
     "encryptNewHelp": "File baru diunggah dengan AES-256-GCM dan nama saluran anonim.",
     "rememberTitle": "Ingat kunci di perangkat ini",
-    "rememberHelp": "Membuka brankas secara otomatis saat TeleDrive dibuka.",
+    "rememberHelp": "Membuka brankas secara otomatis saat MerlinTech dibuka.",
     "on": "Aktif",
     "off": "Nonaktif",
     "disableButton": "Nonaktifkan Pengaturan Enkripsi",
@@ -387,16 +387,16 @@
   },
   "security": {
     "title": "Security & App Lock",
-    "description": "Protect TeleDrive on this device when you step away.",
+    "description": "Protect MerlinTech on this device when you step away.",
     "enableLock": "Enable App Lock",
-    "enableLockDesc": "Require authentication whenever TeleDrive is opened or idle.",
+    "enableLockDesc": "Require authentication whenever MerlinTech is opened or idle.",
     "methodHeader": "Unlock Method",
     "methods": {
       "biometricTitle": "Device Password & Biometrics",
       "biometricDesc": "Unlock using Touch ID, Face ID, Windows Hello, or your computer login password. No new password to memorize.",
       "biometricRecommended": "Recommended",
-      "customTitle": "Custom TeleDrive Passcode",
-      "customDesc": "Set a dedicated 4–6 digit numeric PIN or alphanumeric password specifically for TeleDrive.",
+      "customTitle": "Custom MerlinTech Passcode",
+      "customDesc": "Set a dedicated 4–6 digit numeric PIN or alphanumeric password specifically for MerlinTech.",
       "changePasscode": "Change Passcode"
     },
     "cadenceHeader": "Locking Cadence",
@@ -416,7 +416,7 @@
       "privacyShield": "Window Privacy Shield",
       "privacyShieldDesc": "Obfuscate content preview in Mission Control, Alt-Tab, and mobile recents."
     },
-    "shortcutHint": "Tip: You can quickly lock TeleDrive at any time by pressing Cmd+L (macOS) or Ctrl+L (Windows/Linux).",
+    "shortcutHint": "Tip: You can quickly lock MerlinTech at any time by pressing Cmd+L (macOS) or Ctrl+L (Windows/Linux).",
     "toasts": {
       "enabled": "App lock enabled!",
       "disabled": "App lock disabled.",
@@ -442,7 +442,7 @@
       "saveFailed": "Failed to save new passcode."
     },
     "lockScreen": {
-      "title": "TeleDrive is Locked",
+      "title": "MerlinTech is Locked",
       "lockedBadge": "Locked",
       "touchId": "Unlock with Touch ID",
       "faceId": "Unlock with Face ID",
@@ -456,33 +456,33 @@
       "cooldown": "Too many failed attempts. Try again in {{seconds}}s.",
       "forgot": "Forgot passcode?",
       "forgotTitle": "Forgot Your Passcode?",
-      "forgotDescription": "To protect your privacy, TeleDrive cannot recover a forgotten passcode. Resetting it will sign you out of this device and remove the lock. All your files and backups remain completely safe and untouched in your Telegram cloud.",
+      "forgotDescription": "To protect your privacy, MerlinTech cannot recover a forgotten passcode. Resetting it will sign you out of this device and remove the lock. All your files and backups remain completely safe and untouched in your Telegram cloud.",
       "cancel": "Cancel",
       "resetAndLogout": "Sign Out & Reset Lock"
     }
   },
   "general": {
     "title": "Umum",
-    "description": "Atur cara TeleDrive berjalan saat komputer dinyalakan dan perilakunya di system tray.",
+    "description": "Atur cara MerlinTech berjalan saat komputer dinyalakan dan perilakunya di system tray.",
     "startup": {
       "title": "Startup & System Tray",
       "description": "Kontrol peluncuran otomatis saat login dan mode latar belakang tray secara terpisah.",
       "launchAtLogin": {
         "title": "Jalankan saat login",
-        "description": "Jalankan TeleDrive secara otomatis saat Anda masuk agar pencadangan terjadwal dan sinkronisasi folder tetap aktif."
+        "description": "Jalankan MerlinTech secara otomatis saat Anda masuk agar pencadangan terjadwal dan sinkronisasi folder tetap aktif."
       },
       "startMinimized": {
         "title": "Mulai tersembunyi di tray",
-        "description": "Biarkan jendela utama tersembunyi di system tray saat TeleDrive dijalankan agar tidak mengganggu desktop Anda."
+        "description": "Biarkan jendela utama tersembunyi di system tray saat MerlinTech dijalankan agar tidak mengganggu desktop Anda."
       }
     },
-    "callout": "<strong>Operasi Latar Belakang di Tray:</strong> Saat TeleDrive dimulai secara senyap, aplikasi tetap aktif di system tray dengan pencadangan dan sinkronisasi berjalan. Klik ikon tray atau jalankan TeleDrive lagi untuk menampilkan jendela.",
+    "callout": "<strong>Operasi Latar Belakang di Tray:</strong> Saat MerlinTech dimulai secara senyap, aplikasi tetap aktif di system tray dengan pencadangan dan sinkronisasi berjalan. Klik ikon tray atau jalankan MerlinTech lagi untuk menampilkan jendela.",
     "toasts": {
-      "launchAtLoginEnabled": "TeleDrive akan dijalankan otomatis saat login.",
-      "launchAtLoginDisabled": "TeleDrive dihapus dari daftar startup login.",
+      "launchAtLoginEnabled": "MerlinTech akan dijalankan otomatis saat login.",
+      "launchAtLoginDisabled": "MerlinTech dihapus dari daftar startup login.",
       "launchAtLoginFailed": "Tidak dapat memperbarui pengaturan jalan otomatis saat login.",
-      "startMinimizedEnabled": "TeleDrive akan dimulai tersembunyi di system tray.",
-      "startMinimizedDisabled": "TeleDrive akan membuka jendela utama saat dijalankan.",
+      "startMinimizedEnabled": "MerlinTech akan dimulai tersembunyi di system tray.",
+      "startMinimizedDisabled": "MerlinTech akan membuka jendela utama saat dijalankan.",
       "startMinimizedFailed": "Tidak dapat memperbarui pengaturan jendela startup."
     },
     "android": {
@@ -490,7 +490,7 @@
       "cardTitle": "Transfer Latar Belakang & Baterai",
       "cardDescription": "Android dapat menjeda transfer jaringan saat berpindah aplikasi atau layar terkunci kecuali mode baterai tanpa batas diaktifkan.",
       "batteryTitle": "Aktivitas latar belakang tanpa batas",
-      "batteryDescription": "Kecualikan TeleDrive dari Android Doze agar transfer besar dan pencadangan tetap berjalan saat layar mati.",
+      "batteryDescription": "Kecualikan MerlinTech dari Android Doze agar transfer besar dan pencadangan tetap berjalan saat layar mati.",
       "statusUnrestricted": "Tanpa batas",
       "statusOptimized": "Dioptimalkan",
       "allowUnrestricted": "Izinkan tanpa batas",
@@ -498,7 +498,7 @@
       "notificationsDescription": "Tampilkan progres langsung di bilah notifikasi Android dan jaga sinkronisasi latar belakang tetap aktif.",
       "enableNotifications": "Aktifkan notifikasi",
       "batteryGrantedToast": "Eksekusi latar belakang tanpa batas sudah diaktifkan.",
-      "batterySettingsOpened": "Izinkan TeleDrive berjalan di latar belakang tanpa pembatasan baterai.",
+      "batterySettingsOpened": "Izinkan MerlinTech berjalan di latar belakang tanpa pembatasan baterai.",
       "callout": "<strong>Layanan Transfer Latar Depan:</strong> Transfer dan cadangan aktif berjalan melalui layanan latar depan Android dengan kunci Wi-Fi dan CPU agar tidak terhenti saat layar terkunci."
     },
     "notifications": {
@@ -514,7 +514,7 @@
       "enabledTitle": "Peringatan transfer & cadangan",
       "enabledDescription": "Kirim peringatan sistem saat unggahan, unduhan, atau cadangan terjadwal selesai atau gagal.",
       "backgroundOnlyTitle": "Hanya beri tahu di latar belakang",
-      "backgroundOnlyDescription": "Lewati spanduk sistem saat TeleDrive sedang dibuka dan aktif.",
+      "backgroundOnlyDescription": "Lewati spanduk sistem saat MerlinTech sedang dibuka dan aktif.",
       "testBody": "Notifikasi sistem aktif di perangkat ini.",
       "testSent": "Notifikasi uji terkirim ke perangkat Anda.",
       "testFailed": "Gagal mengirim notifikasi uji. Periksa izin notifikasi sistem.",
@@ -525,8 +525,8 @@
     "title": "Jaringan & Proxy",
     "dialogTitle": "Pengaturan Proxy Telegram",
     "description": "Atur proxy MTProto, SOCKS5, atau HTTP jika koneksi langsung ke Telegram dibatasi di wilayah Anda.",
-    "autoFallbackNote": "Tanpa proxy khusus, TeleDrive otomatis beralih antara WebSocket Telegram, MTProto TCP langsung, dan proxy SOCKS5/HTTP sistem.",
-    "desktopOnlyHint": "Terowongan proxy khusus memerlukan aplikasi TeleDrive native.",
+    "autoFallbackNote": "Tanpa proxy khusus, MerlinTech otomatis beralih antara WebSocket Telegram, MTProto TCP langsung, dan proxy SOCKS5/HTTP sistem.",
+    "desktopOnlyHint": "Terowongan proxy khusus memerlukan aplikasi MerlinTech native.",
     "status": {
       "direct": "Rute Langsung / Otomatis",
       "testing": "Menguji koneksi proxy…",

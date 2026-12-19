@@ -15,7 +15,7 @@
   "indexLoad": {
     "bannerTitle": "Drive index temporarily unavailable",
     "bannerBodyCached": "Showing your cached files. The index will be verified automatically — uploads are paused until it succeeds.",
-    "bannerBodyEmpty": "TeleDrive couldn't reach or verify the drive index. This is usually a temporary network issue. Tap Retry to try again.",
+    "bannerBodyEmpty": "MerlinTech couldn't reach or verify the drive index. This is usually a temporary network issue. Tap Retry to try again.",
     "retry": "Retry",
     "retrying": "Retrying...",
     "changesPaused": "The drive index isn't ready yet. Changes are paused.",
@@ -29,7 +29,7 @@
   "backup": {
     "errors": {
       "noFolders": "Pick at least one folder in Settings → Device Backup first.",
-      "androidStoragePermission": "Storage access is required on Android. Enable 'All files access' for TeleDrive in Settings → Backup, then run sync again.",
+      "androidStoragePermission": "Storage access is required on Android. Enable 'All files access' for MerlinTech in Settings → Backup, then run sync again.",
       "permissionDenied": "Access denied for \"{{path}}\". Check folder permissions and try again.",
       "folderUnavailable": "Could not read folder \"{{path}}\". Verify it exists and is accessible.",
       "channelNotReady": "Storage channel is not ready. Please complete first login.",

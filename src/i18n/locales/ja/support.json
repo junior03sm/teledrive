@@ -1,13 +1,13 @@
 {
   "starPrompt": {
-    "title": "TeleDrive を楽しんでいますか？ ✨",
-    "description": "TeleDrive で時間やストレージコストを節約できたなら、GitHub に ⭐ を付けることで、より多くの人が発見しやすくなり、プロジェクトの継続に役立ちます。",
+    "title": "MerlinTech を楽しんでいますか？ ✨",
+    "description": "MerlinTech で時間やストレージコストを節約できたなら、GitHub に ⭐ を付けることで、より多くの人が発見しやすくなり、プロジェクトの継続に役立ちます。",
     "starButton": "⭐ GitHub でスターを付ける",
     "maybeLater": "後で",
     "dontAskAgain": "今後表示しない"
   },
   "whatsNew": {
-    "title": "TeleDrive の新機能",
+    "title": "MerlinTech の新機能",
     "badge": "v{{version}}",
     "features": [
       "生体認証ロックと安全な TDE1 Vault — Touch ID・Windows Hello・動的 PIN・マルチアカウント鍵分離・ゼロ知識暗号化",
@@ -19,6 +19,6 @@
     "starCta": "アップデートを気に入っていただけましたか？ ⭐ をお願いします",
     "starButton": "⭐ GitHub でスターを付ける",
     "close": "閉じる",
-    "subtitle": "TeleDrive v0.1.7 の新機能"
+    "subtitle": "MerlinTech v0.1.7 の新機能"
   }
 }

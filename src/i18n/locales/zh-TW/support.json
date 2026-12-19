@@ -1,13 +1,13 @@
 {
   "starPrompt": {
-    "title": "喜歡 TeleDrive 嗎？ ✨",
-    "description": "如果 TeleDrive 為您節省了時間或儲存費用，在 GitHub 上留下一顆 ⭐ 有助於讓更多人發現它並維持專案活躍。",
+    "title": "喜歡 MerlinTech 嗎？ ✨",
+    "description": "如果 MerlinTech 為您節省了時間或儲存費用，在 GitHub 上留下一顆 ⭐ 有助於讓更多人發現它並維持專案活躍。",
     "starButton": "⭐ 在 GitHub 上給星",
     "maybeLater": "稍後再說",
     "dontAskAgain": "不再詢問"
   },
   "whatsNew": {
-    "title": "TeleDrive 最新功能",
+    "title": "MerlinTech 最新功能",
     "badge": "v{{version}}",
     "features": [
       "生物辨識鎖與 TDE1 安全保險庫 — 支援 Touch ID、Windows Hello、動態 PIN 鎖、獨立多帳號金鑰隔離與零知識加密",
@@ -19,6 +19,6 @@
     "starCta": "喜歡這次更新嗎？給我們一顆 ⭐",
     "starButton": "⭐ 在 GitHub 上給星",
     "close": "關閉",
-    "subtitle": "TeleDrive v0.1.7 更新亮點"
+    "subtitle": "MerlinTech v0.1.7 更新亮點"
   }
 }

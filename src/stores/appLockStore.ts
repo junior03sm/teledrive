@@ -133,7 +133,7 @@ export const useAppLockStore = create<AppLockStoreState>((set, get) => ({
     if (isTauriRuntime()) {
       try {
         const ok = await invoke<boolean>("authenticate_device_owner", {
-          reason: "Enable TeleDrive App Lock",
+          reason: "Enable MerlinTech App Lock",
         });
         if (!ok) return false;
       } catch (err) {
@@ -236,7 +236,7 @@ export const useAppLockStore = create<AppLockStoreState>((set, get) => ({
     if (isTauriRuntime()) {
       try {
         const ok = await invoke<boolean>("authenticate_device_owner", {
-          reason: "Unlock TeleDrive",
+          reason: "Unlock MerlinTech",
         });
         if (ok) {
           if (state.storedConfig && state.storedConfig.failedAttempts > 0) {

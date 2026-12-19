@@ -204,7 +204,7 @@ export default function GeneralSection() {
       toast.info(
         t(
           "general.android.batterySettingsOpened",
-          "Allow TeleDrive to run in the background without battery restrictions.",
+          "Allow MerlinTech to run in the background without battery restrictions.",
         ),
       );
     }
@@ -222,7 +222,7 @@ export default function GeneralSection() {
         toast.info(
           t(
             "general.notifications.settingsOpenedToast",
-            "Open system settings to enable notifications for TeleDrive.",
+            "Open system settings to enable notifications for MerlinTech.",
           ),
         );
         return;
@@ -245,7 +245,7 @@ export default function GeneralSection() {
     setTestingNotification(true);
     try {
       const sent = await sendOsNotification({
-        title: "TeleDrive",
+        title: "MerlinTech",
         body: t(
           "general.notifications.testBody",
           "System notifications are active on this device.",
@@ -284,11 +284,11 @@ export default function GeneralSection() {
         updated.launchAtLogin
           ? t(
               "general.toasts.launchAtLoginEnabled",
-              "TeleDrive will launch automatically at login.",
+              "MerlinTech will launch automatically at login.",
             )
           : t(
               "general.toasts.launchAtLoginDisabled",
-              "Removed TeleDrive from login startup.",
+              "Removed MerlinTech from login startup.",
             ),
       );
     } catch (err) {
@@ -316,11 +316,11 @@ export default function GeneralSection() {
         updated.startMinimizedToTray
           ? t(
               "general.toasts.startMinimizedEnabled",
-              "TeleDrive will start minimized in the system tray.",
+              "MerlinTech will start minimized in the system tray.",
             )
           : t(
               "general.toasts.startMinimizedDisabled",
-              "TeleDrive will open the main window on startup.",
+              "MerlinTech will open the main window on startup.",
             ),
       );
     } catch (err) {
@@ -345,7 +345,7 @@ export default function GeneralSection() {
     : showDesktopStartup
       ? t(
           "general.description",
-          "Configure how TeleDrive starts with your computer, sends notifications, and runs in the system tray.",
+          "Configure how MerlinTech starts with your computer, sends notifications, and runs in the system tray.",
         )
       : t(
           "general.notifications.sectionDescription",
@@ -393,7 +393,7 @@ export default function GeneralSection() {
                   <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                     {t(
                       "general.startup.launchAtLogin.description",
-                      "Automatically start TeleDrive when you sign in so scheduled device backups and folder sync stay active.",
+                      "Automatically start MerlinTech when you sign in so scheduled device backups and folder sync stay active.",
                     )}
                   </p>
                 </div>
@@ -430,7 +430,7 @@ export default function GeneralSection() {
                   <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                     {t(
                       "general.startup.startMinimized.description",
-                      "Keep the main window hidden in the system tray when TeleDrive launches instead of interrupting your desktop.",
+                      "Keep the main window hidden in the system tray when MerlinTech launches instead of interrupting your desktop.",
                     )}
                   </p>
                 </div>
@@ -516,7 +516,7 @@ export default function GeneralSection() {
                   <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                     {t(
                       "general.android.batteryDescription",
-                      "Exempt TeleDrive from Android Doze so large uploads, downloads, and backups continue while the screen is off.",
+                      "Exempt MerlinTech from Android Doze so large uploads, downloads, and backups continue while the screen is off.",
                     )}
                   </p>
                 </div>
@@ -712,7 +712,7 @@ export default function GeneralSection() {
                 <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                   {t(
                     "general.notifications.backgroundOnlyDescription",
-                    "Skip system banners while TeleDrive is open and focused so in-app progress stays quiet.",
+                    "Skip system banners while MerlinTech is open and focused so in-app progress stays quiet.",
                   )}
                 </p>
               </div>
@@ -752,7 +752,7 @@ export default function GeneralSection() {
           <Trans
             t={t}
             i18nKey="general.callout"
-            defaults="<strong>Background Tray Operation:</strong> When TeleDrive starts silently, it remains active in your system tray with scheduled backups and sync running. Click the tray icon or launch TeleDrive again to bring the window forward."
+            defaults="<strong>Background Tray Operation:</strong> When MerlinTech starts silently, it remains active in your system tray with scheduled backups and sync running. Click the tray icon or launch MerlinTech again to bring the window forward."
             components={{ strong: <strong /> }}
           />
         </div>

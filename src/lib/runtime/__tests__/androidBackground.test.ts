@@ -168,7 +168,7 @@ describe("androidBackground", () => {
     expect(combinedPayload).toMatchObject({
       active: true,
       kind: "sync",
-      title: "TeleDrive transfers active",
+      title: "MerlinTech transfers active",
       progress: 50,
     });
 

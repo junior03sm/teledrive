@@ -1736,11 +1736,11 @@ export default function AuthPage() {
           >
             <img
               src="/teledrive.png"
-              alt="TeleDrive"
+              alt="MerlinTech"
               className="h-8 w-8 sm:h-9 sm:w-9 object-contain transition-transform duration-200 group-hover:scale-105"
             />
             <span className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground">
-              TeleDrive
+              MerlinTech
             </span>
           </Link>
         </div>

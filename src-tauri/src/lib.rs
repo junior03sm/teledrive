@@ -2212,13 +2212,13 @@ fn setup_desktop_shell(app: &tauri::App) -> tauri::Result<()> {
     use tauri::menu::{Menu, MenuItem};
     use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
 
-    let show_item = MenuItem::with_id(app, "show", "Open TeleDrive", true, None::<&str>)?;
-    let quit_item = MenuItem::with_id(app, "quit", "Quit TeleDrive", true, None::<&str>)?;
+    let show_item = MenuItem::with_id(app, "show", "Open MerlinTech", true, None::<&str>)?;
+    let quit_item = MenuItem::with_id(app, "quit", "Quit MerlinTech", true, None::<&str>)?;
     let menu = Menu::with_items(app, &[&show_item, &quit_item])?;
 
     let mut tray = TrayIconBuilder::with_id("main")
         .menu(&menu)
-        .tooltip("TeleDrive — Running in background")
+        .tooltip("MerlinTech — Running in background")
         .show_menu_on_left_click(false)
         .on_menu_event(|app, event| match event.id.as_ref() {
             "show" => show_main_window(app),
@@ -2293,7 +2293,7 @@ pub fn run() {
     let builder = builder
         .plugin(
             tauri_plugin_autostart::Builder::new()
-                .app_name("TeleDrive")
+                .app_name("MerlinTech")
                 .build(),
         )
         .plugin(tauri_plugin_shell::init())

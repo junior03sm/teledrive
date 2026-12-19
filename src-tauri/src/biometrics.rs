@@ -49,7 +49,7 @@ pub async fn check_biometrics_available() -> Result<BiometricInfo, String> {
 pub async fn authenticate_device_owner(reason: Option<String>) -> Result<bool, String> {
     #[cfg(target_os = "macos")]
     {
-        let reason_str = reason.unwrap_or_else(|| "Unlock TeleDrive".to_string());
+        let reason_str = reason.unwrap_or_else(|| "Unlock MerlinTech".to_string());
         let c_reason = std::ffi::CString::new(reason_str)
             .map_err(|e| format!("Invalid UTF-8 in reason: {e}"))?;
 

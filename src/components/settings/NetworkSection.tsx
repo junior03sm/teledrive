@@ -28,7 +28,7 @@ export default function NetworkSection() {
         <p>
           {t(
             "network.autoFallbackNote",
-            "When no custom proxy is set, TeleDrive automatically falls back between Telegram WebSocket, direct MTProto TCP, and system SOCKS5/HTTP proxies."
+            "When no custom proxy is set, MerlinTech automatically falls back between Telegram WebSocket, direct MTProto TCP, and system SOCKS5/HTTP proxies."
           )}
         </p>
       </div>
