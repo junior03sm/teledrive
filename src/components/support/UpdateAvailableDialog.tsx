@@ -440,18 +440,20 @@ export function UpdateAvailableDialog({
               <ExternalLink className="h-3 w-3 opacity-50" />
             </Button>
 
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={handleOpenSourceForge}
-              className="h-9 px-3 rounded-lg text-xs gap-1.5 border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/[0.06] text-slate-700 dark:text-slate-200 cursor-pointer"
-              title="View on SourceForge"
-            >
-              <span className="h-2 w-2 rounded-full bg-[#EE5B2B] shrink-0" />
-              <span>SourceForge</span>
-              <ExternalLink className="h-3 w-3 opacity-50" />
-            </Button>
+            {updateInfo.sourceforgeUrl && (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={handleOpenSourceForge}
+                className="h-9 px-3 rounded-lg text-xs gap-1.5 border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/[0.06] text-slate-700 dark:text-slate-200 cursor-pointer"
+                title="View on SourceForge"
+              >
+                <span className="h-2 w-2 rounded-full bg-[#EE5B2B] shrink-0" />
+                <span>SourceForge</span>
+                <ExternalLink className="h-3 w-3 opacity-50" />
+              </Button>
+            )}
 
             <Button
               type="button"

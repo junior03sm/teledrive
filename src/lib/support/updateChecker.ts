@@ -2,7 +2,11 @@ import { logger } from "@/lib/logger";
 import { getPlatform } from "@/lib/platform";
 import { isMac, isWindows, isLinux } from "@/lib/os";
 
-export const GITHUB_REPO = "senapati484/teledrive";
+/**
+ * Releases are read only from the MerlinTech fork. The upstream project (and its SourceForge
+ * mirror) publish a different app, so installing one of its builds would replace MerlinTech.
+ */
+export const GITHUB_REPO = "junior03sm/teledrive";
 export const GITHUB_API_LATEST_RELEASE = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
 export const GITHUB_RELEASES_URL = `https://github.com/${GITHUB_REPO}/releases`;
 export const SOURCEFORGE_PROJECT = "teledrive";
@@ -130,9 +134,22 @@ export function getPlatformDownloadInfo(versionTag: string): PlatformDownloadInf
   };
 }
 
+/** Direct download of the `.apk` attached to a GitHub release, if there is one. */
+export function findApkAssetUrl(assets: unknown): string | undefined {
+  if (!Array.isArray(assets)) return undefined;
+  for (const asset of assets) {
+    const name = typeof asset?.name === "string" ? asset.name.toLowerCase() : "";
+    const url = asset?.browser_download_url;
+    if (name.endsWith(".apk") && typeof url === "string" && url.startsWith("https://")) {
+      return url;
+    }
+  }
+  return undefined;
+}
+
 /**
- * Checks for available TeleDrive updates by querying GitHub Releases API
- * with automatic fallback to SourceForge release feeds.
+ * Checks for a newer MerlinTech release on the fork's GitHub Releases. A fork without any
+ * release yet is reported as up to date.
  */
 export async function checkForUpdates(
   currentVersion: string,
@@ -140,7 +157,7 @@ export async function checkForUpdates(
 ): Promise<UpdateCheckResult> {
   const cleanCurrent = currentVersion.replace(/^v/i, "").trim();
 
-  // 1. Primary: Attempt GitHub Releases API
+  // GitHub Releases API of the fork
   try {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 6000);
@@ -161,65 +178,45 @@ export async function checkForUpdates(
       if (cleanLatest) {
         const hasUpdate = compareVersions(cleanLatest, cleanCurrent) > 0;
         const platformInfo = getPlatformDownloadInfo(rawTag);
+        const releaseUrl = data.html_url || `${GITHUB_RELEASES_URL}/tag/${rawTag}`;
+        const apkUrl = platformInfo.platformId === "android" ? findApkAssetUrl(data.assets) : undefined;
 
         return {
           success: true,
           hasUpdate,
           currentVersion: cleanCurrent,
           latestVersion: cleanLatest,
-          releaseName: data.name || `TeleDrive ${rawTag}`,
+          releaseName: data.name || `MerlinTech ${rawTag}`,
           releaseNotes: data.body || "",
           publishedAt: data.published_at || data.created_at,
-          githubReleaseUrl: data.html_url || `${GITHUB_RELEASES_URL}/tag/${rawTag}`,
-          sourceforgeUrl: `${SOURCEFORGE_BASE_URL}/${rawTag}/`,
-          platformDownloadUrl: platformInfo.downloadUrl,
+          githubReleaseUrl: releaseUrl,
+          sourceforgeUrl: "",
+          platformDownloadUrl: apkUrl ?? releaseUrl,
           platformName: platformInfo.platformName,
         };
       }
     }
-  } catch (err: any) {
-    logger.warn("[UpdateChecker] GitHub API check failed, falling back to SourceForge RSS:", err?.message || err);
-  }
 
-  // 2. Secondary Fallback: Attempt SourceForge RSS feed
-  try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 6000);
-
-    const res = await fetchFn(SOURCEFORGE_RSS_URL, {
-      signal: controller.signal,
-    });
-    clearTimeout(timeout);
-
-    if (res.ok) {
-      const text = await res.text();
-      // Match folder pattern like `/v0.1.4/` or `/v0.1.5/`
-      const match = text.match(/\/v?(\d+\.\d+\.\d+(?:-[a-zA-Z0-9.]+)?)\//);
-      if (match && match[1]) {
-        const cleanLatest = match[1];
-        const rawTag = `v${cleanLatest}`;
-        const hasUpdate = compareVersions(cleanLatest, cleanCurrent) > 0;
-        const platformInfo = getPlatformDownloadInfo(rawTag);
-
-        return {
-          success: true,
-          hasUpdate,
-          currentVersion: cleanCurrent,
-          latestVersion: cleanLatest,
-          releaseName: `TeleDrive ${rawTag}`,
-          releaseNotes: `New release ${rawTag} available on SourceForge and GitHub.`,
-          githubReleaseUrl: `${GITHUB_RELEASES_URL}/tag/${rawTag}`,
-          sourceforgeUrl: `${SOURCEFORGE_BASE_URL}/${rawTag}/`,
-          platformDownloadUrl: platformInfo.downloadUrl,
-          platformName: platformInfo.platformName,
-        };
-      }
+    // The fork has not published a release yet: nothing newer exists.
+    if (res.status === 404) {
+      return {
+        success: true,
+        hasUpdate: false,
+        currentVersion: cleanCurrent,
+        latestVersion: cleanCurrent,
+        releaseName: "",
+        releaseNotes: "",
+        githubReleaseUrl: GITHUB_RELEASES_URL,
+        sourceforgeUrl: "",
+        platformDownloadUrl: GITHUB_RELEASES_URL,
+        platformName: "Releases",
+      };
     }
   } catch (err: any) {
-    logger.error("[UpdateChecker] SourceForge fallback check also failed:", err?.message || err);
+    logger.warn("[UpdateChecker] GitHub API check failed:", err?.message || err);
   }
 
-  // If both failed, return graceful failure
+  // GitHub could not be reached: graceful failure
   return {
     success: false,
     hasUpdate: false,
@@ -228,7 +225,7 @@ export async function checkForUpdates(
     releaseName: "",
     releaseNotes: "",
     githubReleaseUrl: GITHUB_RELEASES_URL,
-    sourceforgeUrl: SOURCEFORGE_BASE_URL,
+    sourceforgeUrl: "",
     platformDownloadUrl: GITHUB_RELEASES_URL,
     platformName: "Releases",
     error: "Unable to reach update servers. Please check your internet connection.",

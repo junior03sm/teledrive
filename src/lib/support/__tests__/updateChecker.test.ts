@@ -4,6 +4,8 @@ import {
   parseSemver,
   getPlatformDownloadInfo,
   checkForUpdates,
+  findApkAssetUrl,
+  GITHUB_REPO,
 } from "../updateChecker";
 
 describe("updateChecker - semver parser & comparison", () => {
@@ -41,9 +43,9 @@ describe("updateChecker - semver parser & comparison", () => {
       ok: true,
       json: async () => ({
         tag_name: "v0.1.6",
-        name: "TeleDrive v0.1.6 Release",
+        name: "MerlinTech v0.1.6 Release",
         body: "### Changes\n- Bug fixes and improvements",
-        html_url: "https://github.com/senapati484/teledrive/releases/tag/v0.1.6",
+        html_url: "https://github.com/junior03sm/teledrive/releases/tag/v0.1.6",
         published_at: "2026-11-23T12:00:00Z",
       }),
     });
@@ -52,7 +54,7 @@ describe("updateChecker - semver parser & comparison", () => {
     expect(result.success).toBe(true);
     expect(result.hasUpdate).toBe(true);
     expect(result.latestVersion).toBe("0.1.6");
-    expect(result.releaseName).toBe("TeleDrive v0.1.6 Release");
+    expect(result.releaseName).toBe("MerlinTech v0.1.6 Release");
     expect(result.platformDownloadUrl).toContain("v0.1.6");
   });
 
@@ -63,7 +65,7 @@ describe("updateChecker - semver parser & comparison", () => {
         tag_name: "v0.1.4",
         name: "TeleDrive v0.1.4 Release",
         body: "Previous release notes",
-        html_url: "https://github.com/senapati484/teledrive/releases/tag/v0.1.4",
+        html_url: "https://github.com/junior03sm/teledrive/releases/tag/v0.1.4",
       }),
     });
 
@@ -74,21 +76,37 @@ describe("updateChecker - semver parser & comparison", () => {
     expect(result.latestVersion).toBe("0.1.4");
   });
 
-  it("falls back to SourceForge RSS if GitHub fails", async () => {
-    const mockFetch = vi
-      .fn()
-      // First call (GitHub) fails
-      .mockRejectedValueOnce(new Error("GitHub API rate limit exceeded"))
-      // Second call (SourceForge) succeeds
-      .mockResolvedValueOnce({
-        ok: true,
-        text: async () => `<rss><channel><item><title>/v0.1.7/teledrive.dmg</title></item></channel></rss>`,
-      });
+  it("only ever reads releases from the MerlinTech fork", async () => {
+    expect(GITHUB_REPO).toBe("junior03sm/teledrive");
+    const mockFetch = vi.fn().mockRejectedValue(new Error("GitHub API rate limit exceeded"));
+
+    const result = await checkForUpdates("0.1.5", mockFetch as any);
+    // No second source (the upstream SourceForge mirror) is consulted.
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+    expect(String(mockFetch.mock.calls[0][0])).toContain("repos/junior03sm/teledrive/");
+    expect(result.success).toBe(false);
+    expect(result.hasUpdate).toBe(false);
+  });
+
+  it("treats a fork without releases as up to date", async () => {
+    const mockFetch = vi.fn().mockResolvedValue({ ok: false, status: 404 });
 
     const result = await checkForUpdates("0.1.5", mockFetch as any);
     expect(result.success).toBe(true);
-    expect(result.hasUpdate).toBe(true);
-    expect(result.latestVersion).toBe("0.1.7");
+    expect(result.hasUpdate).toBe(false);
+    expect(result.sourceforgeUrl).toBe("");
+  });
+
+  it("finds the APK attached to a release", () => {
+    expect(
+      findApkAssetUrl([
+        { name: "notes.txt", browser_download_url: "https://example.com/notes.txt" },
+        { name: "MerlinTech.APK", browser_download_url: "https://github.com/x/y/releases/download/v1/MerlinTech.APK" },
+      ])
+    ).toBe("https://github.com/x/y/releases/download/v1/MerlinTech.APK");
+    expect(findApkAssetUrl([{ name: "a.apk", browser_download_url: "http://insecure/a.apk" }])).toBeUndefined();
+    expect(findApkAssetUrl(undefined)).toBeUndefined();
+    expect(findApkAssetUrl([])).toBeUndefined();
   });
 
   it("handles offline state gracefully", async () => {
