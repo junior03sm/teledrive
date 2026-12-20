@@ -38,8 +38,8 @@ const YoutubeIcon = (props: React.SVGProps<SVGSVGElement>) => (
 );
 
 const LINKS = {
-  github: "https://github.com/senapati484/teledrive",
-  issues: "https://github.com/senapati484/teledrive/issues",
+  github: "https://github.com/junior03sm/teledrive",
+  issues: "https://github.com/junior03sm/teledrive/issues",
   demo: "https://youtu.be/4AiMn7HSlFg",
   beta: "https://github.com/senapati484/teledrive/discussions/35",
   website: "https://www.teledrive.space",

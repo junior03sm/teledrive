@@ -15,7 +15,7 @@ import { useSupportStore, getIsFirstSession } from "@/stores/supportStore";
 import { useFileStore } from "@/stores/fileStore";
 import { shouldShowStarPrompt } from "@/lib/support/starPromptLogic";
 
-const GITHUB_URL = "https://github.com/senapati484/teledrive";
+const GITHUB_URL = "https://github.com/junior03sm/teledrive";
 /** Check every 60 seconds whether the conditions to show are now met. */
 const POLL_MS = 60_000;
 
