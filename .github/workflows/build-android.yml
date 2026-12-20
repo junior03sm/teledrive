@@ -11,6 +11,14 @@ on:
         options:
           - debug
           - release
+      target:
+        description: 'CPU target: arm64 (most phones, much smaller APK) or all'
+        required: false
+        default: 'arm64'
+        type: choice
+        options:
+          - arm64
+          - all
       publish_release:
         description: 'Also publish a GitHub Release (tag v<version>) with the APK attached'
         required: false
@@ -32,6 +40,12 @@ jobs:
       ANDROID_HOME: /usr/local/lib/android/sdk
       ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
       NDK_HOME: /usr/local/lib/android/sdk/ndk/27.1.12297006
+      # Optional fixed signing key (repository secrets). Without it the APK keeps the throwaway
+      # debug signature, which changes on every build and blocks installing over an older one.
+      ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
       GRADLE_OPTS: "-Dorg.gradle.internal.http.connectionTimeout=120000 -Dorg.gradle.internal.http.socketTimeout=120000"
       JAVA_OPTS: "-Dorg.gradle.internal.http.connectionTimeout=120000 -Dorg.gradle.internal.http.socketTimeout=120000"
 
@@ -114,11 +128,38 @@ jobs:
           if [ -z "$BUILD_TYPE" ]; then
             BUILD_TYPE="release"
           fi
-          if [ "$BUILD_TYPE" = "debug" ]; then
-            npx tauri android build --apk --ci --debug
-          else
-            npx tauri android build --apk --ci
+          TARGET_ARGS=""
+          if [ "${{ github.event.inputs.target }}" != "all" ]; then
+            TARGET_ARGS="--target aarch64"
           fi
+          if [ "$BUILD_TYPE" = "debug" ]; then
+            npx tauri android build --apk --ci --debug $TARGET_ARGS
+          else
+            npx tauri android build --apk --ci $TARGET_ARGS
+          fi
+
+      - name: Sign APKs with the fixed MerlinTech key
+        if: ${{ env.ANDROID_KEYSTORE_B64 != '' }}
+        run: |
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
+          KS="$RUNNER_TEMP/merlintech.jks"
+          echo "$ANDROID_KEYSTORE_B64" | base64 -d > "$KS"
+          for f in $(find src-tauri/gen/android/app/build/outputs/apk -type f -name "*.apk"); do
+            final="${f/-unsigned/}"
+            "$BT/zipalign" -p -f 4 "$f" "$f.aligned"
+            "$BT/apksigner" sign --ks "$KS" --ks-key-alias "$ANDROID_KEY_ALIAS" \
+              --ks-pass env:ANDROID_KEYSTORE_PASSWORD --key-pass env:ANDROID_KEY_PASSWORD \
+              --out "$f.signed" "$f.aligned"
+            rm -f "$f" "$f.aligned" "$f.signed.idsig"
+            mv "$f.signed" "$final"
+            echo "Signed: $final"
+            "$BT/apksigner" verify --print-certs "$final" | grep -i "SHA-256"
+          done
+          rm -f "$KS"
+
+      - name: Note when the fixed key is missing
+        if: ${{ env.ANDROID_KEYSTORE_B64 == '' }}
+        run: echo "::warning::No ANDROID_KEYSTORE_BASE64 secret: APK uses a throwaway debug signature and cannot be installed over a different build."
 
       - name: Organize APK deliverables
         run: |
