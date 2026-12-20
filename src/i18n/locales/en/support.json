@@ -10,6 +10,7 @@
     "title": "What's New in MerlinTech",
     "badge": "v{{version}}",
     "features": [
+      "Gallery & Video Player — Photos and videos grouped by day, videos play while they download, jump anywhere in a video, double-tap to skip 10 s and resume where you stopped",
       "Biometric App Lock & TDE1 Vault — Touch ID, Windows Hello, dynamic PIN lock, isolated multi-account keys & zero-knowledge encryption",
       "Resumable >2/4 GB Transfers & Recovery — Checkpoint resume, auto-splitting, SHA-256 deduplication & hardened channel index recovery",
       "Pipelined Raw-IPC Streaming — Faster adaptive chunk workers, zero-overhead binary IPC, IndexedDB cache & Catalog v3 startup",
@@ -19,6 +20,6 @@
     "starCta": "Love the update? Give us a ⭐",
     "starButton": "⭐ Star on GitHub",
     "close": "Close",
-    "subtitle": "Highlights in MerlinTech v0.1.7"
+    "subtitle": "Highlights in MerlinTech v0.2.0"
   }
 }

@@ -10,6 +10,7 @@
     "title": "Novidades no MerlinTech",
     "badge": "v{{version}}",
     "features": [
+      "Galeria e Player de Vídeo — Fotos e vídeos organizados por dia, vídeos tocam enquanto baixam, pule para qualquer ponto, toque duplo para avançar 10 s e retome de onde parou",
       "Bloqueio Biométrico e Cofre TDE1 — Touch ID, Windows Hello, PIN dinâmico, chaves isoladas por conta e criptografia zero-knowledge",
       "Transferências >2/4 GB e Recuperação — Pontos de retomada, divisão automática em segmentos, deduplicação SHA-256 e índice resiliente",
       "Inicialização Instantânea e Pipeline IPC — Trabalhadores adaptativos, streaming binário direto, cache IndexedDB e Catálogo v3",
@@ -19,6 +20,6 @@
     "starCta": "Gostou da atualização? Deixe uma ⭐",
     "starButton": "⭐ Dar uma estrela no GitHub",
     "close": "Fechar",
-    "subtitle": "Destaques do MerlinTech v0.1.7"
+    "subtitle": "Destaques do MerlinTech v0.2.0"
   }
 }

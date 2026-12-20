@@ -11,6 +11,11 @@ on:
         options:
           - debug
           - release
+      publish_release:
+        description: 'Also publish a GitHub Release (tag v<version>) with the APK attached'
+        required: false
+        default: false
+        type: boolean
 
 concurrency:
   group: build-android-${{ github.ref }}
@@ -21,6 +26,8 @@ jobs:
     name: Build Android APK
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    permissions:
+      contents: write
     env:
       ANDROID_HOME: /usr/local/lib/android/sdk
       ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
@@ -141,7 +148,13 @@ jobs:
               exit 1
             fi
           fi
-          ls -lh release-dist/apk/
+          # Friendly name for the GitHub Release asset (the updater looks for an .apk asset).
+          mkdir -p release-dist/asset
+          APK_SRC=$(find release-dist/apk -type f -name "teledrive-v*.apk" | head -n 1)
+          if [ -n "$APK_SRC" ]; then
+            cp "$APK_SRC" "release-dist/asset/MerlinTech-v${VERSION}.apk"
+          fi
+          ls -lh release-dist/apk/ release-dist/asset/
 
       - name: Upload Android APK artifact
         uses: actions/upload-artifact@v7
@@ -153,3 +166,20 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
 
+      - name: Publish GitHub Release
+        if: ${{ github.event.inputs.publish_release == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          TAG="v${VERSION}"
+          ASSET="release-dist/asset/MerlinTech-v${VERSION}.apk"
+          test -f "$ASSET"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$ASSET" --clobber
+          else
+            gh release create "$TAG" "$ASSET" \
+              --target "$GITHUB_SHA" \
+              --title "MerlinTech ${TAG}" \
+              --notes-file RELEASE_NOTES.md
+          fi
