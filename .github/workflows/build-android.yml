@@ -159,7 +159,8 @@ jobs:
 
       - name: Note when the fixed key is missing
         if: ${{ env.ANDROID_KEYSTORE_B64 == '' }}
-        run: echo "::warning::No ANDROID_KEYSTORE_BASE64 secret: APK uses a throwaway debug signature and cannot be installed over a different build."
+        run: |
+          echo "::warning::No ANDROID_KEYSTORE_BASE64 secret, so the APK uses a throwaway debug signature and cannot be installed over a different build."
 
       - name: Organize APK deliverables
         run: |
