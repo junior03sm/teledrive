@@ -63,7 +63,9 @@ import {
   downloadFileFromTelegram,
   downloadFilePrefixToBuffer,
   streamFileToLocalPath,
+  streamRangeToLocalPath,
 } from "@/lib/telegram/downloader";
+import { discardDownloadFile } from "@/lib/storage/downloadStreamWriter";
 import { updateFileLocal, deleteTelegramMessage } from "@/lib/storage/metadataStore";
 import {
   isHashedUploadResult,
@@ -119,6 +121,7 @@ import { loadVideoPosition, saveVideoPosition } from "@/lib/media/videoPosition"
 import { useTranslation } from "react-i18next";
 import i18n from "@/i18n";
 import { convertFileSrc, invoke } from "@tauri-apps/api/core";
+import { listen } from "@tauri-apps/api/event";
 
 // ─── PDF-specific Error Boundary (isolates PDF crashes from the rest of the modal)
 class PdfErrorBoundary extends Component<{ children: ReactNode; onRetry?: () => void }, { hasError: boolean }> {
@@ -954,6 +957,96 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
     };
 
     /**
+     * Seek support for progressive playback. When the player asks (through the `tdstream-need`
+     * event from media_stream.rs) for bytes far beyond what the sequential download has written,
+     * a second download starts at that offset into `<cache file>.gap-<start>`; the Rust side serves
+     * requests from whichever file covers them. Plain single-message files only: encrypted and
+     * multi-part files keep waiting for the sequential download. Returns a stop function that
+     * cancels the range download, removes its files and stops listening.
+     */
+    const startRangeFetcher = (
+      targetFile: TeleFile,
+      cacheKey: string,
+      targetPath: string
+    ): (() => void) => {
+      if (targetFile.enc || (targetFile.segments && targetFile.segments.length > 1)) {
+        return () => undefined;
+      }
+      const plainSize = targetFile.size;
+      const LOOKBACK_BYTES = 2 * 1024 * 1024;
+      const ALIGN_BYTES = 512 * 1024;
+      const RUNWAY_BYTES = 8 * 1024 * 1024;
+
+      let stopped = false;
+      let active: { start: number; written: number; abort: AbortController } | null = null;
+      const gapPaths = new Set<string>();
+      const runs = new Set<Promise<unknown>>();
+      let unlisten: (() => void) | null = null;
+
+      const begin = (needStart: number) => {
+        // A bit before the request: players often re-read slightly earlier than they seek to.
+        const start = Math.max(0, Math.floor((needStart - LOOKBACK_BYTES) / ALIGN_BYTES) * ALIGN_BYTES);
+        const ac = new AbortController();
+        const gapPath = `${targetPath}.gap-${start}`;
+        const entry = { start, written: 0, abort: ac };
+        active = entry;
+        gapPaths.add(gapPath);
+        const run: Promise<unknown> = streamRangeToLocalPath({
+          channelId: targetFile.channelId,
+          messageId: targetFile.messageId,
+          targetPath: gapPath,
+          startOffset: start,
+          signal: ac.signal,
+          onWritten: (n) => { entry.written = n; },
+        })
+          .catch((err) => {
+            logger.warn("[FilePreviewModal] Range download failed:", err);
+            if (active === entry) active = null;
+          })
+          .finally(() => { runs.delete(run); });
+        runs.add(run);
+      };
+
+      const onNeed = (needStart: number) => {
+        if (stopped || !(needStart >= 0) || needStart >= plainSize) return;
+        const cur = active;
+        if (cur && !cur.abort.signal.aborted) {
+          // Already heading there: it covers the request once it has written far enough.
+          if (needStart >= cur.start && needStart < cur.start + cur.written + RUNWAY_BYTES) return;
+          cur.abort.abort();
+        }
+        begin(needStart);
+      };
+
+      void listen<{ name: string; start: number }>("tdstream-need", (event) => {
+        if (event.payload?.name !== cacheKey) return;
+        onNeed(Number(event.payload.start));
+      })
+        .then((fn) => {
+          if (stopped) fn();
+          else unlisten = fn;
+        })
+        .catch(() => undefined);
+
+      const stop = () => {
+        if (stopped) return;
+        stopped = true;
+        active?.abort.abort();
+        active = null;
+        unlisten?.();
+        unlisten = null;
+        // Let in-flight writes finish first so a late chunk cannot recreate a discarded file.
+        const paths = Array.from(gapPaths);
+        gapPaths.clear();
+        void Promise.allSettled(Array.from(runs)).then(() =>
+          Promise.allSettled(paths.map((gapPath) => discardDownloadFile(gapPath)))
+        );
+      };
+      abortController.signal.addEventListener("abort", stop, { once: true });
+      return stop;
+    };
+
+    /**
      * Starts downloading a video into the preview cache in the background and returns a
      * `tdstream://` URL that plays it while the download is still running. `done` settles with
      * the finished cache path. Returns null when the size is unknown (progressive playback needs
@@ -967,6 +1060,8 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
       const cacheKey = previewCacheKeyFor(targetFile);
       const targetPath = await invoke<string>("get_preview_cache_path", { fileName: cacheKey });
 
+      const stopRangeFetch = startRangeFetcher(targetFile, cacheKey, targetPath);
+
       const done = streamFileToLocalPath(
         targetFile.channelId,
         targetFile.messageId,
@@ -979,6 +1074,8 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
         void invoke("cleanup_preview_cache", {}).catch(() => {});
         return targetPath;
       });
+      // Range downloads are only useful until the sequential download has everything.
+      void done.then(stopRangeFetch, stopRangeFetch);
       // The caller attaches its own handlers; this keeps an aborted download (modal closed)
       // from surfacing as an unhandled rejection.
       done.catch(() => undefined);

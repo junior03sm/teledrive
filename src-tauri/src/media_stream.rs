@@ -10,7 +10,11 @@
 //! Behaviour worth knowing:
 //! - MP4 files whose `moov` atom is at the end make the player ask for the tail first; the
 //!   request simply waits until the download gets there, which is exactly today's behaviour.
-//! - Seeking past the download frontier waits for the (sequential) download to catch up.
+//! - Seeking far past the download frontier asks the frontend (via the `tdstream-need` event) to
+//!   start a second download at the requested offset into a hidden
+//!   `.<name>.gap-<start>.part` file. Requests are served from whichever file covers the offset,
+//!   so the player jumps instead of waiting for the sequential download to catch up. Small
+//!   forward seeks simply wait for the main download.
 //! - Only files inside the preview cache can be served (the name is sanitised exactly like
 //!   `get_preview_cache_path`), and only with a `video/*` or `audio/*` content type.
 
@@ -19,7 +23,7 @@ use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
 use tauri::http::{header, Request, Response, StatusCode};
-use tauri::AppHandle;
+use tauri::{AppHandle, Emitter};
 
 use super::{preview_cache_root, sanitize_preview_cache_filename, temp_sibling};
 
@@ -34,6 +38,73 @@ const FILE_APPEAR_TIMEOUT: Duration = Duration::from_secs(45);
 /// Consecutive polls with neither file present before concluding the download was cancelled
 /// (the small grace period covers the instant between `.part` and the final rename).
 const MISSING_POLLS_BEFORE_ABORT: u32 = 6;
+/// A request this far beyond the main download frontier is worth a dedicated range download.
+const SEEK_AHEAD_THRESHOLD: u64 = 4 * 1024 * 1024;
+/// While a request stays unserved, the "need" event is repeated at this interval (the frontend
+/// ignores repeats that an active range download already covers).
+const NEED_REPEAT: Duration = Duration::from_secs(4);
+/// Event telling the frontend that playback needs bytes starting at `start`.
+const NEED_EVENT: &str = "tdstream-need";
+
+/// A contiguous run of downloaded bytes: file bytes `[0, len)` are media bytes `[base, base + len)`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct Source {
+    path: PathBuf,
+    base: u64,
+    len: u64,
+}
+
+impl Source {
+    fn end(&self) -> u64 {
+        self.base + self.len
+    }
+}
+
+/// The source that already holds byte `pos` and reaches furthest (so one read returns the most).
+fn pick_source(sources: &[Source], pos: u64) -> Option<&Source> {
+    sources
+        .iter()
+        .filter(|s| s.base <= pos && pos < s.end())
+        .max_by_key(|s| s.end())
+}
+
+/// Parses `.<final_name>.gap-<start>.part` and returns `<start>`.
+fn gap_start_from_name(name: &str, final_name: &str) -> Option<u64> {
+    let rest = name
+        .strip_prefix('.')?
+        .strip_prefix(final_name)?
+        .strip_prefix(".gap-")?;
+    let digits = rest.strip_suffix(".part")?;
+    if digits.is_empty() || !digits.bytes().all(|b| b.is_ascii_digit()) {
+        return None;
+    }
+    digits.parse().ok()
+}
+
+/// In-progress range downloads for `final_name` found in the preview cache directory.
+fn scan_gap_sources(root: &Path, final_name: &str) -> Vec<Source> {
+    let Ok(entries) = std::fs::read_dir(root) else {
+        return Vec::new();
+    };
+    let mut out = Vec::new();
+    for entry in entries.flatten() {
+        let name = entry.file_name();
+        let Some(name) = name.to_str() else { continue };
+        let Some(base) = gap_start_from_name(name, final_name) else {
+            continue;
+        };
+        if let Ok(meta) = entry.metadata() {
+            if meta.is_file() && meta.len() > 0 {
+                out.push(Source {
+                    path: entry.path(),
+                    base,
+                    len: meta.len(),
+                });
+            }
+        }
+    }
+    out
+}
 
 /// Serves one `tdstream://` request. Never panics; every failure becomes an HTTP error.
 pub(crate) async fn handle(app: AppHandle, request: Request<Vec<u8>>) -> Response<Vec<u8>> {
@@ -68,52 +139,83 @@ pub(crate) async fn handle(app: AppHandle, request: Request<Vec<u8>>) -> Respons
         return plain_response(StatusCode::BAD_REQUEST, "bad name");
     };
 
+    let final_name = final_path
+        .file_name()
+        .and_then(|n| n.to_str())
+        .unwrap_or_default()
+        .to_owned();
+
     let want_len = (end - start + 1).min(MAX_RESPONSE_BYTES);
     let started = Instant::now();
     let mut last_progress = Instant::now();
+    let mut last_need: Option<Instant> = None;
     let mut best_seen: u64 = 0;
     let mut file_seen = false;
     let mut missing_polls: u32 = 0;
 
     loop {
         // A finished download is served directly; otherwise read from the growing `.part`.
-        let source: Option<(PathBuf, u64)> = match std::fs::metadata(&final_path) {
-            Ok(m) if m.is_file() && m.len() == total => Some((final_path.clone(), total)),
-            _ => match std::fs::metadata(&part_path) {
-                Ok(m) if m.is_file() => Some((part_path.clone(), m.len())),
-                _ => None,
-            },
-        };
-
-        match source {
-            Some((path, available)) => {
-                file_seen = true;
-                missing_polls = 0;
-                if available > best_seen {
-                    best_seen = available;
-                    last_progress = Instant::now();
-                }
-                if available > start {
-                    let stop = (start + want_len).min(available); // exclusive
-                    let len = (stop - start) as usize;
-                    let read =
-                        tauri::async_runtime::spawn_blocking(move || read_range(&path, start, len))
-                            .await;
-                    if let Ok(Ok(body)) = read {
-                        let last = start + body.len() as u64 - 1;
-                        return partial_response(body, start, last, total, &mime);
+        let mut sources: Vec<Source> = Vec::new();
+        match std::fs::metadata(&final_path) {
+            Ok(m) if m.is_file() && m.len() == total => sources.push(Source {
+                path: final_path.clone(),
+                base: 0,
+                len: total,
+            }),
+            _ => {
+                if let Ok(m) = std::fs::metadata(&part_path) {
+                    if m.is_file() {
+                        sources.push(Source {
+                            path: part_path.clone(),
+                            base: 0,
+                            len: m.len(),
+                        });
                     }
-                    // The file was renamed or rewritten under us: fall through and retry.
                 }
             }
-            None => {
-                missing_polls += 1;
-                if file_seen && missing_polls >= MISSING_POLLS_BEFORE_ABORT {
-                    return plain_response(StatusCode::NOT_FOUND, "download aborted");
+        }
+        let main_len = sources.first().map(|s| s.len).unwrap_or(0);
+        if pick_source(&sources, start).is_none() {
+            sources.extend(scan_gap_sources(&root, &final_name));
+        }
+
+        if sources.is_empty() {
+            missing_polls += 1;
+            if file_seen && missing_polls >= MISSING_POLLS_BEFORE_ABORT {
+                return plain_response(StatusCode::NOT_FOUND, "download aborted");
+            }
+            if !file_seen && started.elapsed() > FILE_APPEAR_TIMEOUT {
+                return plain_response(StatusCode::NOT_FOUND, "download not started");
+            }
+        } else {
+            file_seen = true;
+            missing_polls = 0;
+            let progress: u64 = sources.iter().map(|s| s.len).sum();
+            if progress > best_seen {
+                best_seen = progress;
+                last_progress = Instant::now();
+            }
+            if let Some(source) = pick_source(&sources, start).cloned() {
+                let stop = (start + want_len).min(source.end()); // exclusive
+                let offset = start - source.base;
+                let len = (stop - start) as usize;
+                let path = source.path;
+                let read =
+                    tauri::async_runtime::spawn_blocking(move || read_range(&path, offset, len))
+                        .await;
+                if let Ok(Ok(body)) = read {
+                    let last = start + body.len() as u64 - 1;
+                    return partial_response(body, start, last, total, &mime);
                 }
-                if !file_seen && started.elapsed() > FILE_APPEAR_TIMEOUT {
-                    return plain_response(StatusCode::NOT_FOUND, "download not started");
-                }
+                // The file was renamed or rewritten under us: fall through and retry.
+            } else if start >= main_len.saturating_add(SEEK_AHEAD_THRESHOLD)
+                && last_need.map_or(true, |t| t.elapsed() >= NEED_REPEAT)
+            {
+                last_need = Some(Instant::now());
+                let _ = app.emit(
+                    NEED_EVENT,
+                    serde_json::json!({ "name": raw_name, "start": start }),
+                );
             }
         }
 
@@ -316,6 +418,53 @@ mod tests {
         assert_eq!(safe_mime(Some("text/html".into())), "video/mp4");
         assert_eq!(safe_mime(Some("video/mp4\r\nX: y".into())), "video/mp4");
         assert_eq!(safe_mime(None), "video/mp4");
+    }
+
+    fn src(name: &str, base: u64, len: u64) -> Source {
+        Source { path: PathBuf::from(name), base, len }
+    }
+
+    #[test]
+    fn picks_the_source_that_holds_the_offset() {
+        let sources = vec![src("main", 0, 1000), src("gap", 5000, 300)];
+        assert_eq!(pick_source(&sources, 0).map(|s| s.path.clone()), Some(PathBuf::from("main")));
+        assert_eq!(pick_source(&sources, 999).map(|s| s.path.clone()), Some(PathBuf::from("main")));
+        assert!(pick_source(&sources, 1000).is_none());
+        assert_eq!(pick_source(&sources, 5100).map(|s| s.path.clone()), Some(PathBuf::from("gap")));
+        assert!(pick_source(&sources, 5300).is_none());
+    }
+
+    #[test]
+    fn overlapping_sources_prefer_the_one_reaching_furthest() {
+        let sources = vec![src("main", 0, 6000), src("gap", 5000, 3000)];
+        assert_eq!(pick_source(&sources, 5500).map(|s| s.path.clone()), Some(PathBuf::from("gap")));
+        assert_eq!(pick_source(&sources, 100).map(|s| s.path.clone()), Some(PathBuf::from("main")));
+    }
+
+    #[test]
+    fn parses_gap_file_names() {
+        assert_eq!(gap_start_from_name(".12_a.mp4.gap-5242880.part", "12_a.mp4"), Some(5242880));
+        assert_eq!(gap_start_from_name(".12_a.mp4.gap-0.part", "12_a.mp4"), Some(0));
+        assert_eq!(gap_start_from_name(".12_a.mp4.part", "12_a.mp4"), None);
+        assert_eq!(gap_start_from_name(".12_a.mp4.gap-.part", "12_a.mp4"), None);
+        assert_eq!(gap_start_from_name(".12_a.mp4.gap-12x.part", "12_a.mp4"), None);
+        assert_eq!(gap_start_from_name(".12_a.mp4.gap-5.part", "12_b.mp4"), None);
+        assert_eq!(gap_start_from_name("12_a.mp4.gap-5.part", "12_a.mp4"), None);
+    }
+
+    #[test]
+    fn scans_only_this_files_gap_downloads() {
+        let dir = std::env::temp_dir().join(format!("td-media-gaps-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(dir.join(".v.mp4.gap-100.part"), vec![1u8; 10]).unwrap();
+        std::fs::write(dir.join(".v.mp4.gap-900.part"), vec![1u8; 20]).unwrap();
+        std::fs::write(dir.join(".v.mp4.gap-5.part"), Vec::<u8>::new()).unwrap(); // empty: ignored
+        std::fs::write(dir.join(".w.mp4.gap-100.part"), vec![1u8; 10]).unwrap();
+        std::fs::write(dir.join(".v.mp4.part"), vec![1u8; 10]).unwrap();
+        let mut found = scan_gap_sources(&dir, "v.mp4");
+        found.sort_by_key(|s| s.base);
+        assert_eq!(found.iter().map(|s| (s.base, s.len)).collect::<Vec<_>>(), vec![(100, 10), (900, 20)]);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]

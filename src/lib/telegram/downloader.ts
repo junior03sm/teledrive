@@ -760,6 +760,76 @@ export async function streamFileToLocalPath(
 }
 
 /**
+ * Downloads a plaintext (non-encrypted, single-message) file from `startOffset` to its end into
+ * `targetPath`, so that file byte `i` is media byte `startOffset + i`. Used by video playback to
+ * jump to a seek position without waiting for the sequential download to get there.
+ *
+ * Unlike `streamFileToLocalPath` the file is never finalized and a cancelled download keeps what
+ * was already written (it stays valid for the range it covers). Chunks are flushed in small
+ * batches because a player is waiting on the first bytes. Resolves with the bytes written.
+ */
+export async function streamRangeToLocalPath(params: {
+  channelId: string;
+  messageId: number;
+  targetPath: string;
+  startOffset: number;
+  signal?: AbortSignal;
+  onWritten?: (bytesWritten: number) => void;
+}): Promise<number> {
+  const { channelId, messageId, targetPath, signal } = params;
+  const startOffset = Math.max(0, Math.floor(params.startOffset));
+  if (signal?.aborted) return 0;
+
+  const { peer, segments } = await resolveDownloadSegments(channelId, messageId);
+  if (segments.length !== 1) {
+    throw new Error("Range download needs a single-message file");
+  }
+  const seg = segments[0];
+  if (!(seg.size > 0) || startOffset >= seg.size) return 0;
+
+  const flushAt = Math.min(getWriteBatchBytes(), DOWNLOAD_CHUNK_SIZE * 2);
+  let pending: Uint8Array[] = [];
+  let pendingBytes = 0;
+  let written = 0;
+
+  const flush = async () => {
+    if (pendingBytes <= 0) return;
+    const merged = concatChunks(pending, pendingBytes);
+    pending = [];
+    pendingBytes = 0;
+    await writeDownloadChunk(targetPath, merged, written > 0);
+    written += merged.length;
+    params.onWritten?.(written);
+  };
+
+  const iterator = iteratePipelinedDownloadParts({
+    client: getClient(),
+    media: seg.media,
+    peer,
+    messageId: seg.messageId,
+    fileSize: seg.size,
+    startOffset,
+    requestSize: DOWNLOAD_CHUNK_SIZE,
+    concurrency: DEFAULT_DOWNLOAD_CONCURRENCY,
+    signal,
+  });
+
+  try {
+    for await (const chunk of iterator) {
+      if (signal?.aborted) break;
+      pending.push(chunk);
+      pendingBytes += chunk.length;
+      if (pendingBytes >= flushAt) await flush();
+    }
+    if (!signal?.aborted) await flush();
+  } catch (err: any) {
+    if (signal?.aborted || err?.name === "AbortError") return written;
+    throw err;
+  }
+  return written;
+}
+
+/**
  * Downloads at most `maxBytes` of plaintext from the start of a Telegram file into memory.
  */
 export async function downloadFilePrefixToBuffer(
