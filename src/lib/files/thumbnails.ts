@@ -115,6 +115,25 @@ export function isLegacyVideoThumbCandidate(
   );
 }
 
+const STREAMABLE_VIDEO_EXTS = new Set(["mp4", "m4v", "mov", "webm", "3gp"]);
+const STREAMABLE_VIDEO_MIMES = new Set([
+  "video/mp4",
+  "video/webm",
+  "video/quicktime",
+  "video/x-m4v",
+  "video/3gpp",
+]);
+
+/** Whether a cover frame can be captured by streaming (plain, single-message, WebView-playable video). */
+export function isStreamCoverCandidate(
+  file: Pick<TeleFile, "name" | "mime" | "size" | "enc" | "segments">
+): boolean {
+  if (file.enc || (file.segments && file.segments.length > 1)) return false;
+  if (!(file.size > 0)) return false;
+  const mime = (file.mime || "").toLowerCase();
+  return STREAMABLE_VIDEO_MIMES.has(mime) || STREAMABLE_VIDEO_EXTS.has(getFileExtension(file.name));
+}
+
 export function isPdfThumbCandidate(
   file: Pick<TeleFile, "name" | "mime" | "size" | "messageId" | "trashed" | "enc">
 ): boolean {
@@ -276,16 +295,33 @@ async function renderImageBlobToThumbBytes(blob: Blob): Promise<Uint8Array | nul
 async function renderVideoFileToThumbBytes(file: Blob): Promise<Uint8Array | null> {
   if (typeof document === "undefined") return null;
   const url = URL.createObjectURL(file);
+  try {
+    return await renderVideoSrcToThumbBytes(url, { timeoutMs: 3000 });
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+/**
+ * Loads `src` in a hidden `<video>`, seeks a little way in and returns that frame as JPEG bytes.
+ * `crossOrigin` is needed for custom-scheme sources (tdstream://) so the canvas is not tainted.
+ */
+export async function renderVideoSrcToThumbBytes(
+  src: string,
+  options: { timeoutMs?: number; crossOrigin?: boolean } = {}
+): Promise<Uint8Array | null> {
+  if (typeof document === "undefined") return null;
   const video = document.createElement("video");
   video.muted = true;
   video.playsInline = true;
-  video.preload = "metadata";
+  video.preload = options.crossOrigin ? "auto" : "metadata";
+  if (options.crossOrigin) video.crossOrigin = "anonymous";
 
   try {
     await new Promise<void>((resolve, reject) => {
       const timer = window.setTimeout(() => {
         reject(new Error("video thumb timeout"));
-      }, 3000);
+      }, options.timeoutMs ?? 3000);
 
       const cleanup = () => window.clearTimeout(timer);
 
@@ -317,7 +353,7 @@ async function renderVideoFileToThumbBytes(file: Blob): Promise<Uint8Array | nul
         reject(new Error("video thumb decode failed"));
       };
 
-      video.src = url;
+      video.src = src;
     });
 
     if (video.videoWidth <= 0 || video.videoHeight <= 0) {
@@ -336,7 +372,6 @@ async function renderVideoFileToThumbBytes(file: Blob): Promise<Uint8Array | nul
   } finally {
     video.removeAttribute("src");
     video.load();
-    URL.revokeObjectURL(url);
   }
 }
 
@@ -513,6 +548,26 @@ function enqueueLegacyThumbWork(task: () => Promise<void>): void {
   drainLegacyQueue();
 }
 
+// Streamed video covers use real bandwidth (a few MB each): one at a time.
+const streamCoverQueue: Array<() => Promise<void>> = [];
+let streamCoverRunning = false;
+
+function enqueueStreamCoverWork(task: () => Promise<void>): void {
+  streamCoverQueue.push(task);
+  drainStreamCoverQueue();
+}
+
+function drainStreamCoverQueue(): void {
+  if (streamCoverRunning) return;
+  const next = streamCoverQueue.shift();
+  if (!next) return;
+  streamCoverRunning = true;
+  void next().finally(() => {
+    streamCoverRunning = false;
+    drainStreamCoverQueue();
+  });
+}
+
 function drainLegacyQueue(): void {
   while (activeLegacyWorkers < LEGACY_THUMB_CONCURRENCY && legacyQueue.length > 0) {
     const next = legacyQueue.shift()!;
@@ -674,6 +729,8 @@ export function requestFileThumbnails(
               (!file.segments || file.segments.length <= 1) &&
               isPdfThumbCandidate(file);
             const hasLegacyGenerator = canLegacyRaster || canLegacyVideo || canPdf;
+            const canStreamCover =
+              !hasLegacyGenerator && isTauriRuntime() && isStreamCoverCandidate(file);
 
             // Skip low-res stripped preview when full raster downscale is cheap & crisp.
             const preferLegacyOverStripped =
@@ -747,6 +804,30 @@ export function requestFileThumbnails(
                   thumbMemoryCache.set(key, null);
                 } catch {
                   thumbMemoryCache.set(key, null);
+                } finally {
+                  inflightThumbKeys.delete(key);
+                }
+              });
+            } else if (canStreamCover) {
+              enqueueStreamCoverWork(async () => {
+                try {
+                  if (cancelled) return;
+                  const { generateStreamedVideoCover } = await import("./videoCover");
+                  const bytes = await generateStreamedVideoCover(
+                    file,
+                    (src) => renderVideoSrcToThumbBytes(src, { timeoutMs: 40_000, crossOrigin: true }),
+                    () => cancelled
+                  );
+                  if (bytes && !cancelled) {
+                    const url = await seedThumbnailCache(file.channelId, file.messageId, bytes);
+                    if (!cancelled && url) {
+                      onResolved(file.id, url);
+                      return;
+                    }
+                  }
+                  if (!cancelled) thumbMemoryCache.set(key, null);
+                } catch {
+                  if (!cancelled) thumbMemoryCache.set(key, null);
                 } finally {
                   inflightThumbKeys.delete(key);
                 }

@@ -48,8 +48,11 @@ const GalleryTile = memo(function GalleryTile({ file, thumbSrc, onOpen, onThumbE
           className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
         />
       ) : (
-        <div className="flex h-full w-full items-center justify-center text-muted-foreground/60">
-          {isVideo ? <Play className="h-6 w-6" /> : <ImageIcon className="h-6 w-6" />}
+        <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 px-1.5 text-muted-foreground/70">
+          {isVideo ? <Play className="h-6 w-6 shrink-0" /> : <ImageIcon className="h-6 w-6 shrink-0" />}
+          <span className="line-clamp-3 w-full break-all text-center text-[10px] leading-tight">
+            {file.name}
+          </span>
         </div>
       )}
       {isVideo && thumbSrc && (

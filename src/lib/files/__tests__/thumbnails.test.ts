@@ -43,6 +43,7 @@ import {
   pickBestTelegramThumb,
   seedThumbnailCache,
   thumbnailCacheFilename,
+  isStreamCoverCandidate,
 } from "../thumbnails";
 
 beforeEach(() => {
@@ -229,3 +230,20 @@ describe("thumbnail eligibility and caching", () => {
   });
 });
 
+describe("isStreamCoverCandidate", () => {
+  const base = { name: "clip.mp4", mime: "video/mp4", size: 80 * 1024 * 1024 };
+
+  it("accepts plain WebView-playable videos of any size", () => {
+    expect(isStreamCoverCandidate(base)).toBe(true);
+    expect(isStreamCoverCandidate({ ...base, mime: "", name: "a.MOV" })).toBe(true);
+    expect(isStreamCoverCandidate({ ...base, mime: "video/webm", name: "a.bin" })).toBe(true);
+  });
+
+  it("rejects encrypted, multi-part, empty and non-streamable files", () => {
+    expect(isStreamCoverCandidate({ ...base, enc: { v: 1 } as any })).toBe(false);
+    expect(isStreamCoverCandidate({ ...base, segments: [{}, {}] as any })).toBe(false);
+    expect(isStreamCoverCandidate({ ...base, size: 0 })).toBe(false);
+    expect(isStreamCoverCandidate({ ...base, mime: "video/x-matroska", name: "a.mkv" })).toBe(false);
+    expect(isStreamCoverCandidate({ ...base, mime: "image/jpeg", name: "a.jpg" })).toBe(false);
+  });
+});
