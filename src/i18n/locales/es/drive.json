@@ -64,7 +64,9 @@
     "new": "Nuevo",
     "newFolder": "Nueva carpeta",
     "fileUpload": "Subir archivo",
-    "folderUpload": "Subir carpeta"
+    "folderUpload": "Subir carpeta",
+    "takePhoto": "Tomar foto",
+    "recordVideo": "Grabar vídeo"
   },
   "search": {
     "placeholder": "Buscar en Drive",

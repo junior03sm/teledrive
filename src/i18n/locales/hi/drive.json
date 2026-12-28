@@ -64,7 +64,9 @@
     "new": "नया",
     "newFolder": "नया फ़ोल्डर",
     "fileUpload": "फ़ाइल अपलोड",
-    "folderUpload": "फ़ोल्डर अपलोड"
+    "folderUpload": "फ़ोल्डर अपलोड",
+    "takePhoto": "फ़ोटो लें",
+    "recordVideo": "वीडियो रिकॉर्ड करें"
   },
   "search": {
     "placeholder": "ड्राइव में खोजें",

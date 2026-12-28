@@ -64,7 +64,9 @@
     "new": "新的",
     "newFolder": "新建資料夾",
     "fileUpload": "檔案上傳",
-    "folderUpload": "資料夾上傳"
+    "folderUpload": "資料夾上傳",
+    "takePhoto": "拍照",
+    "recordVideo": "錄製影片"
   },
   "search": {
     "placeholder": "在雲端硬碟中搜索",

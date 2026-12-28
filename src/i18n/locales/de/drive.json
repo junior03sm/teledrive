@@ -64,7 +64,9 @@
     "new": "Neu",
     "newFolder": "Neuer Ordner",
     "fileUpload": "Datei-Upload",
-    "folderUpload": "Ordner hochladen"
+    "folderUpload": "Ordner hochladen",
+    "takePhoto": "Foto aufnehmen",
+    "recordVideo": "Video aufnehmen"
   },
   "search": {
     "placeholder": "In Drive suchen",

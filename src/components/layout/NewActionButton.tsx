@@ -6,8 +6,9 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { FolderPlus, Upload, Folder } from "lucide-react";
+import { FolderPlus, Upload, Folder, Camera, Video } from "lucide-react";
 import { triggerFilePicker, triggerFolderPicker } from "@/lib/upload/fileSelector";
+import { isCameraCaptureAvailable, startCameraCapture, type CameraKind } from "@/lib/upload/cameraCapture";
 import { cn } from "@/lib/utils";
 
 // Google Drive multi-color Plus icon
@@ -39,6 +40,7 @@ export const NewActionButton = React.memo(function NewActionButton({
 }: NewActionButtonProps) {
   const [open, setOpen] = useState(false);
   const { t } = useTranslation("drive");
+  const cameraAvailable = isCameraCaptureAvailable();
 
   const handleCreateFolder = () => {
     setOpen(false);
@@ -48,6 +50,11 @@ export const NewActionButton = React.memo(function NewActionButton({
   const handleUploadFile = () => {
     setOpen(false);
     triggerFilePicker();
+  };
+
+  const handleCamera = (kind: CameraKind) => {
+    setOpen(false);
+    startCameraCapture(kind);
   };
 
   const handleUploadFolder = () => {
@@ -105,6 +112,30 @@ export const NewActionButton = React.memo(function NewActionButton({
           <Upload className="h-4.5 w-4.5 text-[#0b57d0] dark:text-[#a8c7fa]" />
           <span>{t("newMenu.fileUpload")}</span>
         </DropdownMenuItem>
+        {cameraAvailable && (
+          <>
+            <DropdownMenuItem
+              onSelect={(e) => {
+                e.preventDefault();
+                handleCamera("photo");
+              }}
+              className="rounded-xl text-xs font-semibold px-3.5 py-2.5 cursor-pointer hover:bg-[#f0f4f9] dark:hover:bg-[#1f2124] flex items-center gap-3 text-[#1f1f1f] dark:text-[#e3e3e3]"
+            >
+              <Camera className="h-4.5 w-4.5 text-[#0b57d0] dark:text-[#a8c7fa]" />
+              <span>{t("newMenu.takePhoto")}</span>
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              onSelect={(e) => {
+                e.preventDefault();
+                handleCamera("video");
+              }}
+              className="rounded-xl text-xs font-semibold px-3.5 py-2.5 cursor-pointer hover:bg-[#f0f4f9] dark:hover:bg-[#1f2124] flex items-center gap-3 text-[#1f1f1f] dark:text-[#e3e3e3]"
+            >
+              <Video className="h-4.5 w-4.5 text-[#0b57d0] dark:text-[#a8c7fa]" />
+              <span>{t("newMenu.recordVideo")}</span>
+            </DropdownMenuItem>
+          </>
+        )}
         <DropdownMenuItem
           onSelect={(e) => {
             e.preventDefault();

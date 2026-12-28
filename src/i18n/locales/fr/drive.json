@@ -64,7 +64,9 @@
     "new": "Nouveau",
     "newFolder": "Nouveau dossier",
     "fileUpload": "Téléverser un fichier",
-    "folderUpload": "Téléverser un dossier"
+    "folderUpload": "Téléverser un dossier",
+    "takePhoto": "Prendre une photo",
+    "recordVideo": "Filmer une vidéo"
   },
   "search": {
     "placeholder": "Rechercher dans le Drive",

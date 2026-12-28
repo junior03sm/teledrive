@@ -38,6 +38,12 @@
         <package android:name="org.telegram.messenger.beta" />
         <package android:name="org.telegram.plus" />
         <intent>
+            <action android:name="android.media.action.IMAGE_CAPTURE" />
+        </intent>
+        <intent>
+            <action android:name="android.media.action.VIDEO_CAPTURE" />
+        </intent>
+        <intent>
             <action android:name="android.intent.action.VIEW" />
             <data android:scheme="tg" />
         </intent>

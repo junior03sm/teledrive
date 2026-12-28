@@ -3,6 +3,7 @@ package com.teledrive.app
 import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
+import android.content.ClipData
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
@@ -14,13 +15,23 @@ import android.os.Environment
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
+import android.provider.MediaStore
 import android.provider.Settings
 import android.view.View
 import android.webkit.JavascriptInterface
 import android.webkit.WebView
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.ActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.File
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class MainActivity : TauriActivity() {
   companion object {
@@ -28,7 +39,21 @@ class MainActivity : TauriActivity() {
     private const val STORAGE_PERMISSION_REQUEST_CODE = 1002
     private const val PREFS_NAME = "teledrive_native_prefs"
     private const val PREF_KEY_NOTIF_REQUESTED = "notification_permission_requested"
+    private const val STATE_CAPTURE_PATH = "pending_capture_path"
+    private const val STATE_CAPTURE_KIND = "pending_capture_kind"
+    private const val CAPTURE_DIR = "camera"
+    private const val CAPTURE_MAX_AGE_MS = 3L * 24 * 60 * 60 * 1000
   }
+
+  // Camera capture: the camera app writes into our cache through a FileProvider URI; the finished
+  // file is handed to the web layer, which uploads it like any other local file.
+  private var pendingCapturePath: String? = null
+  private var pendingCaptureKind: String? = null
+  private val completedCaptures = mutableListOf<Pair<String, String>>()
+  private val captureLauncher =
+    registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+      handleCaptureResult(result)
+    }
 
   private var appWebView: WebView? = null
   private val mainHandler = Handler(Looper.getMainLooper())
@@ -37,8 +62,101 @@ class MainActivity : TauriActivity() {
   override fun onCreate(savedInstanceState: Bundle?) {
     enableEdgeToEdge()
     super.onCreate(savedInstanceState)
+    pendingCapturePath = savedInstanceState?.getString(STATE_CAPTURE_PATH)
+    pendingCaptureKind = savedInstanceState?.getString(STATE_CAPTURE_KIND)
+    deleteStaleCaptures()
     setupNotificationChannels()
     requestNotificationPermission()
+  }
+
+  override fun onSaveInstanceState(outState: Bundle) {
+    super.onSaveInstanceState(outState)
+    pendingCapturePath?.let { outState.putString(STATE_CAPTURE_PATH, it) }
+    pendingCaptureKind?.let { outState.putString(STATE_CAPTURE_KIND, it) }
+  }
+
+  private fun deleteStaleCaptures() {
+    try {
+      val now = System.currentTimeMillis()
+      File(cacheDir, CAPTURE_DIR).listFiles()?.forEach { file ->
+        if (file.absolutePath != pendingCapturePath && now - file.lastModified() > CAPTURE_MAX_AGE_MS) {
+          file.delete()
+        }
+      }
+    } catch (_: Exception) {}
+  }
+
+  private fun launchCapture(video: Boolean) {
+    try {
+      val dir = File(cacheDir, CAPTURE_DIR).apply { mkdirs() }
+      val stamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())
+      val file = File(dir, if (video) "VID_$stamp.mp4" else "IMG_$stamp.jpg")
+      val uri = FileProvider.getUriForFile(this, "$packageName.fileprovider", file)
+      val intent = Intent(if (video) MediaStore.ACTION_VIDEO_CAPTURE else MediaStore.ACTION_IMAGE_CAPTURE).apply {
+        putExtra(MediaStore.EXTRA_OUTPUT, uri)
+        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+        clipData = ClipData.newRawUri("", uri)
+      }
+      pendingCapturePath = file.absolutePath
+      pendingCaptureKind = if (video) "video" else "photo"
+      captureLauncher.launch(intent)
+    } catch (_: ActivityNotFoundException) {
+      pendingCapturePath = null
+      dispatchCaptureError("no_camera")
+    } catch (_: SecurityException) {
+      pendingCapturePath = null
+      dispatchCaptureError("permission")
+    } catch (_: Exception) {
+      pendingCapturePath = null
+      dispatchCaptureError("error")
+    }
+  }
+
+  private fun handleCaptureResult(result: ActivityResult) {
+    val path = pendingCapturePath ?: return
+    val kind = pendingCaptureKind ?: "photo"
+    pendingCapturePath = null
+    pendingCaptureKind = null
+    val file = File(path)
+    if (result.resultCode == RESULT_OK) {
+      // Some camera apps ignore EXTRA_OUTPUT (mostly for video) and return a content URI instead.
+      if (!file.exists() || file.length() == 0L) {
+        val returned = result.data?.data
+        if (returned != null) {
+          try {
+            contentResolver.openInputStream(returned)?.use { input ->
+              file.outputStream().use { output -> input.copyTo(output) }
+            }
+          } catch (_: Exception) {}
+        }
+      }
+      if (file.exists() && file.length() > 0L) {
+        synchronized(completedCaptures) { completedCaptures.add(Pair(file.absolutePath, kind)) }
+        dispatchCapturedMedia()
+        return
+      }
+    }
+    try { file.delete() } catch (_: Exception) {}
+  }
+
+  private fun dispatchCapturedMedia() {
+    val webView = appWebView ?: return
+    webView.post {
+      webView.evaluateJavascript(
+        "window.dispatchEvent(new CustomEvent('merlintech:camera-captured'))",
+        null
+      )
+    }
+  }
+
+  private fun dispatchCaptureError(reason: String) {
+    val webView = appWebView ?: return
+    webView.post {
+      webView.evaluateJavascript(
+        "window.dispatchEvent(new CustomEvent('merlintech:camera-error',{detail:{reason:'$reason'}}))",
+        null
+      )
+    }
   }
 
   override fun onWebViewCreate(webView: WebView) {
@@ -166,6 +284,26 @@ class MainActivity : TauriActivity() {
   }
 
   private inner class AndroidStorageBridge {
+    /** Opens the camera app for a photo or a video; the result arrives via `takeCapturedMedia`. */
+    @JavascriptInterface
+    fun captureMedia(kind: String): String {
+      runOnUiThread { launchCapture(kind == "video") }
+      return "started"
+    }
+
+    /** Returns (and clears) finished captures as `[{"path":"…","kind":"photo|video"}]`. */
+    @JavascriptInterface
+    fun takeCapturedMedia(): String {
+      val array = JSONArray()
+      synchronized(completedCaptures) {
+        completedCaptures.forEach { (path, kind) ->
+          array.put(JSONObject().put("path", path).put("kind", kind))
+        }
+        completedCaptures.clear()
+      }
+      return array.toString()
+    }
+
     @JavascriptInterface
     fun hasBackupStoragePermission(): Boolean {
       return hasBackupStoragePermissionInternal()

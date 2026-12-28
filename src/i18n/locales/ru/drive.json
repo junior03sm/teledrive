@@ -64,7 +64,9 @@
     "new": "Создать",
     "newFolder": "Новая папка",
     "fileUpload": "Загрузить файлы",
-    "folderUpload": "Загрузить папку"
+    "folderUpload": "Загрузить папку",
+    "takePhoto": "Сделать фото",
+    "recordVideo": "Записать видео"
   },
   "search": {
     "placeholder": "Поиск на диске",

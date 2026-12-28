@@ -64,7 +64,9 @@
     "new": "Baru",
     "newFolder": "Folder baru",
     "fileUpload": "Unggah berkas",
-    "folderUpload": "Unggah folder"
+    "folderUpload": "Unggah folder",
+    "takePhoto": "Ambil foto",
+    "recordVideo": "Rekam video"
   },
   "search": {
     "placeholder": "Cari di Drive",

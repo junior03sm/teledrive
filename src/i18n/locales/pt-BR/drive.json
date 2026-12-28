@@ -64,7 +64,9 @@
     "new": "Novo",
     "newFolder": "Nova pasta",
     "fileUpload": "Enviar arquivo",
-    "folderUpload": "Enviar pasta"
+    "folderUpload": "Enviar pasta",
+    "takePhoto": "Tirar foto",
+    "recordVideo": "Gravar vídeo"
   },
   "search": {
     "placeholder": "Pesquisar no Drive",

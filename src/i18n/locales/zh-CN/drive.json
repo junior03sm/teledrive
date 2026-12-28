@@ -64,7 +64,9 @@
     "new": "新的",
     "newFolder": "新建文件夹",
     "fileUpload": "文件上传",
-    "folderUpload": "文件夹上传"
+    "folderUpload": "文件夹上传",
+    "takePhoto": "拍照",
+    "recordVideo": "录制视频"
   },
   "search": {
     "placeholder": "在云端硬盘中搜索",

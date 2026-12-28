@@ -64,7 +64,9 @@
     "new": "New",
     "newFolder": "New folder",
     "fileUpload": "File upload",
-    "folderUpload": "Folder upload"
+    "folderUpload": "Folder upload",
+    "takePhoto": "Take photo",
+    "recordVideo": "Record video"
   },
   "search": {
     "placeholder": "Search in Drive",

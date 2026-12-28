@@ -52,6 +52,7 @@ import { BackupProgressOverlay } from "@/components/backup/BackupProgressOverlay
 import { downloadFileFromTelegram } from "@/lib/telegram/downloader";
 import { downloadSelectionAsZip } from "@/lib/telegram/zipDownloader";
 import { FilePreviewModal } from "@/components/preview/FilePreviewModal";
+import { CameraCaptureListener } from "@/components/upload/CameraCaptureListener";
 import RecoveryDialog from "@/components/settings/RecoveryDialog";
 import { TeleFile } from "@/lib/types";
 import { useKeyboardShortcuts } from "@/hooks/useKeyboardShortcuts";
@@ -1060,6 +1061,7 @@ export default function DriveLayout() {
           })}
         </nav>
       )}
+      <CameraCaptureListener />
       <FilePreviewModal
         file={previewFile}
         initialEditMode={previewInitialEditMode}

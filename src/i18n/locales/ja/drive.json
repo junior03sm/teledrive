@@ -64,7 +64,9 @@
     "new": "新しい",
     "newFolder": "新しいフォルダー",
     "fileUpload": "ファイルのアップロード",
-    "folderUpload": "フォルダーのアップロード"
+    "folderUpload": "フォルダーのアップロード",
+    "takePhoto": "写真を撮る",
+    "recordVideo": "動画を撮影"
   },
   "search": {
     "placeholder": "ドライブ内で検索",
